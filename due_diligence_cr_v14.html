@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Due Diligence Empresarial v14 | Costa Rica · ZYC Asesores</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.min.js"></script>
+<style>
+:root{
+  --pr:#1b3a5c;--prl:#254d7a;--prd:#122740;
+  --ac:#c9a84c;--acl:#e8d08a;
+  --ok:#16a34a;--warn:#d97706;--err:#dc2626;--org:#ea580c;
+  --bg:#f0f4f8;--card:#fff;--bdr:#dde3eb;
+  --tx:#1a202c;--muted:#64748b;
+  --r:10px;--sh:0 1px 4px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:15px}
+.hdr{background:var(--pr);color:#fff;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:58px;position:sticky;top:0;z-index:300;box-shadow:0 2px 12px rgba(0,0,0,.22)}
+.hdr-brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.hdr-ico{width:34px;height:34px;background:var(--ac);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.hdr-t{font-size:.95rem;font-weight:800}
+.hdr-s{font-size:.68rem;opacity:.7;letter-spacing:.4px;text-transform:uppercase}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.hdr-pill{font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;transition:background .15s}
+.hdr-pill:hover{background:rgba(255,255,255,.12)}
+.hdr-pill.active-nav{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
+.pbr{height:4px;background:rgba(255,255,255,.12)}
+.pbf{height:4px;background:var(--ac);transition:width .4s}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 18px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:26px;margin-bottom:18px;box-shadow:var(--sh)}
+.card-hd{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--bdr)}
+.achip{padding:4px 13px;border-radius:14px;font-size:.7rem;font-weight:800;color:#fff;white-space:nowrap}
+.at{font-size:1.15rem;font-weight:800;color:var(--pr)}
+.aw{margin-left:auto;background:#eef2fb;color:var(--pr);padding:3px 11px;border-radius:14px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:8px;font-size:.88rem;font-weight:700;cursor:pointer;border:none;transition:all .15s;line-height:1;font-family:inherit}
+.btn-pr{background:var(--pr);color:#fff}.btn-pr:hover{background:var(--prl);transform:translateY(-1px);box-shadow:0 4px 12px rgba(27,58,92,.28)}
+.btn-sc{background:#fff;color:var(--pr);border:2px solid var(--pr)}.btn-sc:hover{background:#eef2fb}
+.btn-ok{background:var(--ok);color:#fff}.btn-ok:hover{background:#15803d;transform:translateY(-1px)}
+.btn-pu{background:#6d28d9;color:#fff}.btn-pu:hover{background:#5b21b6;transform:translateY(-1px)}
+.btn-ac{background:var(--ac);color:var(--prd)}.btn-ac:hover{background:var(--acl)}
+.btn-sm{padding:6px 14px;font-size:.8rem}
+.btn-xs{padding:4px 10px;font-size:.74rem}
+.abar{display:flex;gap:9px;justify-content:space-between;align-items:center;margin-top:26px;padding-top:20px;border-top:1px solid var(--bdr);flex-wrap:wrap}
+.fg{margin-bottom:0}
+.fl{display:block;font-size:.8rem;font-weight:700;margin-bottom:4px;color:var(--tx)}
+.fl .req{color:var(--err)}
+.fi{width:100%;padding:9px 12px;border:1.5px solid var(--bdr);border-radius:7px;font-size:.88rem;font-family:inherit;transition:border-color .2s;background:#fff}
+.fi:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 3px rgba(27,58,92,.07)}
+select.fi{cursor:pointer}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:580px){.fg2{grid-template-columns:1fr}}
+.qcard{background:#f8fafc;border:1.5px solid var(--bdr);border-radius:8px;padding:16px 18px;margin-bottom:12px;transition:border-color .2s}
+.qcard.answered{border-color:#93c5fd}
+.qnum{font-size:.67rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px}
+.qtext{font-size:.91rem;font-weight:600;line-height:1.5;margin-bottom:3px}
+.qmeta{font-size:.76rem;color:var(--muted);font-style:italic;margin-bottom:12px}
+.rbts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rbt{padding:6px 15px;border-radius:7px;border:2px solid var(--bdr);background:#fff;font-size:.81rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
+.rbt:hover{transform:translateY(-1px)}
+.rbt.si.sel{background:#dcfce7;border-color:var(--ok);color:var(--ok)}
+.rbt.parcial.sel{background:#fef9c3;border-color:var(--warn);color:var(--warn)}
+.rbt.no.sel{background:#fee2e2;border-color:var(--err);color:var(--err)}
+.rbt.na.sel{background:#f1f5f9;border-color:#94a3b8;color:#64748b}
+.obs{width:100%;min-height:54px;padding:8px 12px;border:1px solid var(--bdr);border-radius:7px;font-size:.81rem;font-family:inherit;resize:vertical;background:#fff;margin-bottom:9px}
+.obs:focus{outline:none;border-color:var(--pr)}
+.file-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.file-lbl{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;background:#eef2fb;border:1px dashed #93b4e0;border-radius:7px;cursor:pointer;font-size:.76rem;color:var(--pr);font-weight:700}
+.file-lbl:hover{background:#dbeafe}
+.fchip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;background:#dbeafe;border-radius:10px;font-size:.7rem;color:var(--pr);max-width:180px}
+.fchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fchip button{background:none;border:none;cursor:pointer;color:#64748b;font-size:.82rem;padding:0 1px;line-height:1;flex-shrink:0}
+.pnav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px}
+.spill{padding:4px 11px;border-radius:14px;font-size:.7rem;font-weight:700;border:2px solid var(--bdr);background:#fff;color:var(--muted);cursor:pointer;transition:all .15s}
+.spill:hover{border-color:var(--pr);color:var(--pr)}
+.spill.active{background:var(--pr);color:#fff;border-color:var(--pr)}
+.spill.done{background:#dcfce7;color:var(--ok);border-color:var(--ok)}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:18px}
+.scard{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;box-shadow:var(--sh)}
+.scard-top{height:4px;position:absolute;top:0;left:0;right:0}
+.sv{font-size:2rem;font-weight:900;margin-bottom:3px}
+.srisk{font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:9px;display:inline-block}
+.sbar{background:#e2e8f0;border-radius:3px;height:5px;margin-top:10px;overflow:hidden}
+.sbar-f{height:5px;border-radius:3px;transition:width .5s}
+.overall{background:linear-gradient(135deg,var(--pr),var(--prl));color:#fff;border-radius:var(--r);padding:28px;text-align:center;margin-bottom:18px;box-shadow:0 4px 24px rgba(27,58,92,.22)}
+.ov{font-size:3.5rem;font-weight:900;line-height:1}
+.or{display:inline-block;padding:5px 16px;border-radius:18px;font-size:.95rem;font-weight:800;margin-top:8px}
+.cli{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--bdr);border-radius:7px;margin-bottom:8px;box-shadow:var(--sh)}
+.pri-b{flex-shrink:0;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:#fff}
+.pA{background:var(--err)}.pM{background:var(--org)}.pB{background:var(--warn)}
+.cli-body{flex:1;min-width:0}
+.cli-q{font-size:.86rem;font-weight:700;margin-bottom:2px;line-height:1.4}
+.cli-a{font-size:.7rem;color:var(--muted)}
+.cli-obs{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:3px}
+.cl-st{flex-shrink:0;padding:2px 8px;border-radius:8px;font-size:.7rem;font-weight:800}
+.b-ok{background:#dcfce7;color:#166534}.b-mod{background:#fef9c3;color:#854d0e}
+.b-sig{background:#ffedd5;color:#9a3412}.b-alt{background:#fee2e2;color:#991b1b}
+.ibox{background:#eef2fb;border:1px solid #bdd3f5;border-radius:7px;padding:10px 14px;font-size:.8rem;color:var(--pr);margin-bottom:16px;display:flex;align-items:flex-start;gap:8px}
+.wbox{background:#fef9c3;border:1px solid #fde68a;border-radius:7px;padding:9px 13px;font-size:.79rem;color:#92400e;margin-bottom:14px}
+.sec-h{font-size:1rem;font-weight:800;color:var(--pr);margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--bdr);display:flex;align-items:center;gap:7px}
+.cl-item{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:18px 20px;margin-bottom:10px;display:flex;align-items:center;gap:16px;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
+.cl-item:hover{border-color:#93b4e0;box-shadow:0 2px 12px rgba(27,58,92,.1)}
+.cl-avatar{width:44px;height:44px;border-radius:10px;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.cl-info{flex:1;min-width:0}
+.cl-name{font-size:.98rem;font-weight:800;margin-bottom:2px}
+.cl-sub{font-size:.78rem;color:var(--muted)}
+.cl-scores{display:flex;align-items:center;gap:10px;margin-left:auto}
+.cl-score-val{font-size:1.4rem;font-weight:900}
+.cl-btns{display:flex;gap:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.tbl th{background:var(--pr);color:#fff;padding:8px 12px;text-align:left;font-weight:700}
+.tbl td{padding:7px 12px;border-bottom:1px solid var(--bdr)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.seg-item{background:#fff;border:1.5px solid var(--bdr);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.seg-item.resuelto{border-color:var(--ok)}
+.seg-item.en_progreso{border-color:#3b82f6}
+.seg-item.empeoró{border-color:var(--err)}
+.seg-q{font-size:.88rem;font-weight:700;margin-bottom:8px;line-height:1.4}
+.seg-meta{font-size:.75rem;color:var(--muted);margin-bottom:10px}
+.seg-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.sbt{padding:6px 13px;border-radius:7px;border:2px solid var(--bdr);background:#fff;font-size:.79rem;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
+.sbt:hover{transform:translateY(-1px)}
+.sbt.resuelto.sel{background:#dcfce7;border-color:var(--ok);color:var(--ok)}
+.sbt.en_progreso.sel{background:#dbeafe;border-color:#2563eb;color:#1d4ed8}
+.sbt.sin_avance.sel{background:#f1f5f9;border-color:#94a3b8;color:#475569}
+.sbt.empeoró.sel{background:#fee2e2;border-color:var(--err);color:var(--err)}
+.trend-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--bdr)}
+.trend-row:last-child{border-bottom:none}
+.trend-date{font-size:.8rem;color:var(--muted);min-width:100px}
+.trend-type{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:8px;flex-shrink:0}
+.tt-eval{background:#eef2fb;color:var(--pr)}
+.tt-seg{background:#f0fdf4;color:var(--ok)}
+.trend-score{font-size:1.1rem;font-weight:900;min-width:60px;text-align:right}
+.trend-bar-wrap{flex:1;background:#e2e8f0;border-radius:3px;height:6px;overflow:hidden}
+.trend-bar-fill{height:6px;border-radius:3px}
+.chart-wrap{max-width:420px;margin:0 auto;padding:8px}
+.chart-wrap-wide{max-width:700px;margin:0 auto;padding:8px}
+.empty{text-align:center;padding:48px 20px}
+.empty-ico{font-size:3rem;margin-bottom:12px}
+.empty-t{font-size:1.1rem;font-weight:700;color:var(--pr);margin-bottom:6px}
+.empty-s{font-size:.88rem;color:var(--muted);margin-bottom:20px}
+.cover{text-align:center;padding:32px 20px 20px}
+.cico{width:80px;height:80px;background:var(--pr);border-radius:18px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.grp-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:var(--sh);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.grp-card:hover{border-color:#93b4e0;box-shadow:0 2px 14px rgba(27,58,92,.11)}
+.grp-avatar{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--pr),#254d7a);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.grp-member-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--bdr)}
+.grp-member-row:last-child{border-bottom:none}
+.member-peso{min-width:52px;text-align:right;font-size:.82rem;font-weight:800;color:var(--muted)}
+.comp-bar{flex:1;background:#e2e8f0;border-radius:3px;height:7px;overflow:hidden}
+.comp-bar-fill{height:7px;border-radius:3px;transition:width .5s}
+.grp-form-section{background:#f8fafc;border:1px solid var(--bdr);border-radius:8px;padding:16px;margin-bottom:14px}
+.member-entry{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border:1px solid var(--bdr);border-radius:7px;margin-bottom:7px}
+.member-entry-name{flex:1;font-size:.88rem;font-weight:700}
+.member-entry-sub{font-size:.72rem;color:var(--muted)}
+.util-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px;padding:14px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px}
+.util-row-lbl{font-size:.72rem;font-weight:800;color:#0369a1;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;width:100%}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#fff;border-radius:12px;padding:28px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 8px 48px rgba(0,0,0,.25)}
+.modal-title{font-size:1.1rem;font-weight:900;color:var(--pr);margin-bottom:4px}
+.modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:18px}
+.extract-field{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#f8fafc;border:1px solid var(--bdr);border-radius:7px;margin-bottom:8px}
+.extract-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;min-width:110px;padding-top:2px;flex-shrink:0}
+.extract-val{font-size:.88rem;font-weight:600;color:var(--pr);flex:1;word-break:break-word}
+.extract-empty{font-size:.82rem;color:#94a3b8;font-style:italic;flex:1}
+.status-toast{position:fixed;bottom:24px;right:24px;background:var(--ok);color:#fff;padding:12px 20px;border-radius:10px;font-size:.88rem;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;display:flex;align-items:center;gap:8px}
+.status-toast.warn{background:var(--warn)}.status-toast.err{background:var(--err)}
+@media print{
+  .no-print{display:none!important}
+  .hdr{position:static;box-shadow:none;background:#1b3a5c!important;
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pbr{display:none}
+  body{background:#fff!important;font-size:11px;color:#1a202c}
+  .wrap{padding:0 4px;max-width:100%}
+  .card{box-shadow:none!important;border:1px solid #dde3eb;margin-bottom:10px;break-inside:avoid}
+  .pbk{page-break-after:always!important}
+  .pbk-before{page-break-before:always!important}
+  .no-break{break-inside:avoid!important}
+  .tbl{font-size:8px}
+  .tbl th{background:#1b3a5c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:5px 7px;font-size:8px}
+  .tbl td{padding:4px 6px;font-size:8px}
+  .overall{background:linear-gradient(135deg,#1b3a5c,#254d7a)!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;margin-bottom:10px}
+  .sg{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+  .scard{break-inside:avoid;padding:10px!important}
+  .sv{font-size:1.4rem!important}
+  .pdf-cover{display:block!important}
+  .pdf-area-hdr{background:#1b3a5c!important;color:#fff!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    padding:7px 12px;font-size:10px;font-weight:800;margin-bottom:6px;border-radius:6px}
+  .res-grid{grid-template-columns:1fr!important}
+  @page{margin:1.2cm;size:A4}
+}
+@media(max-width:900px){.res-grid{grid-template-columns:1fr!important}}
+@media(max-width:640px){
+  .hdr{padding:0 14px}.wrap{padding:16px 10px}
+  .card{padding:16px 13px}.sg{grid-template-columns:1fr}
+  .cl-item{flex-wrap:wrap}.cl-scores{margin:8px 0 0;width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr no-print">
+  <div class="hdr-brand" onclick="goTo('inicio')">
+    <div class="hdr-ico">⚖️</div>
+    <div><div class="hdr-t">Due Diligence Empresarial <sup style='font-size:.6em;opacity:.7'>v14</sup></div><div class="hdr-s">Costa Rica · 6 Áreas · 84 Factores</div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-pill" id="nav-inicio" onclick="goTo('inicio')">🏠 Inicio</div>
+    <div class="hdr-pill" id="nav-grupos" onclick="goTo('grupos')">🏢 Grupos</div>
+    <div class="hdr-pill" id="nav-nueva" onclick="nuevaEval()">➕ Nueva Evaluación</div>
+    <div class="hdr-pill" onclick="exportarDB()">💾 Exportar</div>
+    <label class="hdr-pill" for="importFile">📂 Importar</label>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarDB(this)">
+  </div>
+</div>
+<div class="pbr no-print"><div class="pbf" id="pbf" style="width:0%"></div></div>
+<div class="wrap" id="app"></div>
+
+<script>
+const AREAS=[
+  {id:'financiero',nombre:'Área Financiera',peso:0.25,color:'#2563eb',ico:'📊',
+   desc:'Estados financieros, liquidez, endeudamiento, control contable y marco NIIF aplicable.',
+   preguntas:[
+    {t:'¿La empresa cuenta con estados financieros completos (Balance General y Estado de Resultados) de los últimos 2 ejercicios fiscales?',ref:'NIIF para PYMES / CCPA Costa Rica',r:'La ausencia de información financiera histórica es señal de riesgo ante cualquier entidad financiadora.'},
+    {t:'¿Los estados financieros han sido preparados o revisados por un CPA inscrito en el CCPA?',ref:'Ley 1038 / CCPA',r:'Sin certificación CPA los estados financieros no tienen validez legal ni técnica ante terceros.'},
+    {t:'¿Existe un flujo de caja proyectado para los próximos 12 meses con supuestos documentados?',ref:'Buenas prácticas de planificación financiera',r:'La falta de proyección de caja es predictor primario de insolvencia operativa a corto plazo.'},
+    {t:'¿El índice de liquidez corriente (Activo Circulante / Pasivo Circulante) es igual o superior a 1.0?',ref:'Indicadores financieros estándar',r:'Un índice menor a 1.0 indica incapacidad de cubrir obligaciones corrientes con activos líquidos.'},
+    {t:'¿El nivel de endeudamiento total es inferior al 70% sobre el total de activos?',ref:'Estándares de análisis crediticio bancario CR',r:'El endeudamiento excesivo limita la capacidad de obtener financiamiento y aumenta el riesgo de insolvencia.'},
+    {t:'¿Las cuentas por cobrar con antigüedad mayor a 90 días representan menos del 20% del total de cartera?',ref:'Mejores prácticas de gestión de cartera',r:'Una cartera envejecida deteriora la liquidez y puede reflejar problemas con clientes clave.'},
+    {t:'¿Existe control formal de inventarios con conteos físicos periódicos documentados (si aplica)?',ref:'NIC 2 / NIIF para PYMES Sección 13',r:'La falta de control de inventarios facilita mermas, robos y errores contables significativos.'},
+    {t:'¿Los activos fijos están debidamente valuados, depreciados contablemente y documentados?',ref:'NIIF para PYMES Sección 17',r:'Activos fijos mal documentados generan contingencias legales y errores en la base imponible.'},
+    {t:'¿Las obligaciones financieras y bancarias se encuentran al día, sin mora ni reportes negativos en el sistema financiero?',ref:'SUGEF / SICVECA / CIC',r:'La morosidad bancaria cierra el acceso a crédito futuro y genera intereses y cargos significativos.'},
+    {t:'¿La empresa lleva contabilidad formal con registros ordenados, actualizados y respaldados digitalmente?',ref:'Código de Comercio Arts. 251-260 / Código Tributario Art. 105',r:'La contabilidad informal constituye infracción tributaria y obstáculo para obtener financiamiento.'},
+    {t:'¿La empresa ha formalizado la adopción del marco contable aplicable (NIIF Completas o NIIF para PYMES) mediante una política contable aprobada y comunicada al personal?',ref:'NIIF para PYMES Sección 3 / NIC 1 / Pronunciamiento CCPA CR / Ley 1038',r:'Aplicar el marco incorrecto invalida los estados financieros ante bancos, inversionistas y autoridades. La política debe ser escrita y aprobada por la administración.'},
+    {t:'¿El plan de cuentas contable está diseñado y adaptado al marco NIIF aplicable, permitiendo la elaboración directa de los estados financieros requeridos sin reclasificaciones manuales al cierre?',ref:'NIIF para PYMES Sección 4 y 5 / CCPA Costa Rica / Código de Comercio Arts. 251-260',r:'Un catálogo de cuentas no alineado al marco NIIF obliga a ajustes de cierre costosos y propensos a error. Es señal de debilidad en la arquitectura contable.'},
+    {t:'¿Las revelaciones sobre partes relacionadas incluidas en los estados financieros cumplen los requisitos mínimos: identificación, naturaleza de la relación, montos y condiciones de transacciones?',ref:'NIIF para PYMES Sección 33 / NIC 24 (NIIF Completas) / Decreto 37898-H',r:'La omisión de revelaciones de partes relacionadas puede constituir presentación engañosa y generar contingencias en una auditoría o proceso de due diligence externo.'},
+    {t:'¿Los estados financieros incluyen información comparativa completa de al menos dos períodos y, en caso de cambio de marco contable, la nota de reconciliación requerida?',ref:'NIIF para PYMES Sección 3.14 / NIIF 1 (adopción por primera vez) / NIC 1 párr. 36',r:'La ausencia de información comparativa impide el análisis de tendencias y reduce la utilidad de los estados financieros para la toma de decisiones de terceros.'}
+  ]},
+  {id:'fiscal',nombre:'Área Fiscal / Tributaria',peso:0.30,color:'#7c3aed',ico:'🏛️',
+   desc:'Obligaciones ante DGT-Hacienda, CCSS, normativa tributaria CR, precios de transferencia y marco NIIF.',
+   preguntas:[
+    {t:'¿La empresa está inscrita ante la DGT del Ministerio de Hacienda con atributos actualizados (actividad, domicilio, régimen)?',ref:'Código Tributario Art. 19 / Decreto 38277-H',r:'La omisión o desactualización genera multas y bloqueo de trámites administrativos.'},
+    {t:'¿Las declaraciones del Impuesto sobre Utilidades (D-101) están presentadas al día sin períodos omitidos?',ref:'Ley 7092 del Impuesto sobre la Renta',r:'La omisión genera multa del 50% sobre el impuesto determinado más intereses.'},
+    {t:'¿Las declaraciones mensuales de IVA (D-104) están al día conforme a la Ley 9635?',ref:'Ley 9635 de Fortalecimiento de las Finanzas Públicas',r:'La omisión puede derivar en cierre temporal del negocio y multas significativas.'},
+    {t:'¿La empresa emite correctamente comprobantes electrónicos (facturas, tiquetes, notas de crédito) según normativa DGT?',ref:'Resolución DGT-R-48-2016 y reformas',r:'La no emisión es infracción formal grave con multas hasta ₡11 millones aproximadamente.'},
+    {t:'¿Están al día las declaraciones de retenciones en la fuente (D-103) por salarios, honorarios y pagos similares?',ref:'Ley 7092 Art. 23 / Reglamento del IR',r:'Genera responsabilidad solidaria del agente retenedor y multas significativas.'},
+    {t:'¿Se ha presentado la declaración informativa de clientes, proveedores y gastos específicos (D-151)?',ref:'Decreto 38277-H / Resolución DGT-R-43-2015',r:'Omisión genera multa hasta ₡3 millones y puede disparar auditoría tributaria.'},
+    {t:'¿La empresa está al día con el pago del Impuesto a las Personas Jurídicas conforme a la Ley 9428?',ref:'Ley 9428 y reformas',r:'El impago genera intereses, multas e inhabilitación para trámites registrales.'},
+    {t:'¿Se encuentran al día los pagos parciales trimestrales del Impuesto sobre Utilidades?',ref:'Ley 7092 Art. 22 / Reglamento',r:'Los pagos omitidos generan intereses y multas, además de pasivos tributarios acumulados.'},
+    {t:'¿Los libros contables (Diario, Mayor, Inventarios y Balances) están legalizados ante el Ministerio de Hacienda?',ref:'Código Tributario Art. 105 / Código de Comercio Art. 251',r:'La falta de legalización se considera incumplimiento formal en auditoría tributaria.'},
+    {t:'¿El estado de cuenta ante el Ministerio de Hacienda está limpio, sin deudas en cobro administrativo o judicial?',ref:'Código Tributario Arts. 169-175',r:'Las deudas en cobro generan intereses y multas crecientes y pueden derivar en embargo.'},
+    {t:'¿La empresa cumple las retenciones sobre salarios y está al día con cuotas obrero-patronales de la CCSS?',ref:'Ley 17 CCSS / Reglamento del Seguro de Salud',r:'Las deudas con la CCSS generan intereses del 1.5% mensual y pueden provocar cierre del negocio.'},
+    {t:'¿La actividad económica registrada ante Hacienda corresponde con la actividad real y principal de la empresa?',ref:'Código Tributario Art. 19 / Decreto 38277-H',r:'Una actividad incorrecta puede cuestionar la deducibilidad de gastos y generar reclasificaciones fiscales.'},
+    {t:'¿Si la empresa realiza operaciones con partes vinculadas (nacionales o del exterior), documenta dichas transacciones bajo el principio de libre competencia (arm\'s length) conforme al Art. 81 bis del CNPT y el Decreto 37898-H?',ref:'Art. 81 bis CNPT / Decreto 37898-H / Directrices OCDE',r:'La ausencia de documentación habilita a la DGT a realizar ajustes de mercado y aplicar sanciones. Aplica cuando existan socios, casa matriz, filiales o relacionadas nacionales o extranjeras.'},
+    {t:'¿La empresa presenta la Declaración Informativa de Precios de Transferencia (D-169) cuando está obligada y cuenta con un Estudio de Precios de Transferencia (EPT) contemporáneo como respaldo?',ref:'Art. 81 bis CNPT / Resolución DGT-R-44-2016 / D-169 Hacienda CR',r:'La omisión de la D-169 genera multa de hasta ₡3 millones y expone a ajustes en la base imponible. El EPT debe reflejar el método de valoración y comparables utilizados.'},
+    {t:'¿Los estados financieros se preparan bajo el marco correcto: NIIF Completas para entidades de interés público o de mayor envergadura, o NIIF para PYMES para entidades medianas y pequeñas, conforme a los pronunciamientos del CCPA Costa Rica?',ref:'NIIF para PYMES (IASB) / NIIF Completas / Pronunciamientos CCPA CR / Ley 1038',r:'Aplicar el marco incorrecto invalida los estados financieros ante bancos, inversionistas y autoridades tributarias.'},
+    {t:'¿Los estados financieros incluyen todas las notas y revelaciones mínimas exigidas por el marco aplicable: políticas contables, estimaciones, contingencias, partes relacionadas e información sobre segmentos relevantes?',ref:'NIIF para PYMES Sección 8 / NIC 1 (NIIF Completas) / CCPA Costa Rica',r:'La omisión de notas esenciales reduce la utilidad de los EE.FF., puede constituir presentación engañosa y limita la comparabilidad.'},
+    {t:'[PT-Criterio 1] ¿Existe vinculación por PARTICIPACIÓN EN CAPITAL? — Una entidad posee directa o indirectamente más del 25% del capital social o de los derechos de voto de otra entidad con la que se realizan transacciones.',ref:'Decreto 37898-H Art. 3 inciso a) / CNPT Art. 81 bis / OCDE TP Guidelines §1.6',r:'La participación directa o indirecta superior al 25% es el criterio más objetivo de vinculación. Activa la obligatoriedad de documentar PT y presentar D-169 si se superan umbrales.'},
+    {t:'[PT-Criterio 2] ¿Existe vinculación por PARTICIPACIÓN COMÚN EN CAPITAL? — Más del 25% del capital social o derechos de voto de ambas entidades pertenece directa o indirectamente a los mismos socios, accionistas o beneficiarios finales.',ref:'Decreto 37898-H Art. 3 inciso b) / CNPT Art. 81 bis / Ley 9416 (beneficiario final)',r:'La participación de los mismos dueños en más del 25% de dos o más entidades las vincula, aunque no exista relación directa entre ellas.'},
+    {t:'[PT-Criterio 3] ¿Existe vinculación por CONTROL DE DECISIONES? — Una de las partes determina las políticas de precios, financiamiento, producción, distribución o comercialización de la otra, o tiene capacidad de condicionar su gestión.',ref:'Decreto 37898-H Art. 3 inciso c) / CNPT Art. 81 bis / OCDE TP Guidelines §1.7',r:'El control de gestión sin participación de capital sigue constituyendo vinculación tributaria que activa las obligaciones PT.'},
+    {t:'[PT-Criterio 4] ¿Existe vinculación por FACULTAD DE NOMINAR DIRECTIVOS? — Una de las partes tiene la facultad de nominar, designar o remover a la mayoría de los miembros del consejo de administración, junta directiva o representantes de la otra entidad.',ref:'Decreto 37898-H Art. 3 inciso d) / Código de Comercio CR Arts. 177-193',r:'La capacidad de nombrar a la mayoría de los directores de otra entidad implica control de facto aunque no exista participación accionaria significativa.'},
+    {t:'[PT-Criterio 5] ¿Existe vinculación por DEPENDENCIA DE INGRESOS? — Más del 50% de los ingresos brutos de una de las partes provienen de transacciones realizadas con la otra parte o con el grupo económico al que esta pertenece.',ref:'Decreto 37898-H Art. 3 inciso e) / CNPT Art. 81 bis',r:'La dependencia de ingresos indica una relación económica de hecho que puede ser equivalente a la vinculación formal.'},
+    {t:'[PT-Criterio 6] ¿Existe vinculación por CONTROL DE GESTIÓN O SERVICIOS? — Una parte presta servicios de administración, servicios técnicos o financieros a la otra de forma continua y en condiciones que condicionan sus decisiones operativas.',ref:'Decreto 37898-H Art. 3 inciso f) / BEPS Acción 10 (servicios de bajo valor añadido)',r:'La prestación de servicios de gestión o administrativos continuos entre entidades puede constituir vinculación tributaria aunque no exista relación de capital.'},
+    {t:'[PT-Criterio 7] ¿Existe vinculación por ACTUACIÓN COORDINADA? — Las partes actúan de manera coordinada en la determinación de precios, resultados o estrategias, aunque no exista relación formal de capital o administración.',ref:'Decreto 37898-H Art. 3 inciso g) / BEPS Marco Inclusivo / OCDE TP Guidelines',r:'La coordinación en precios o resultados entre entidades sin vínculo formal sigue constituyendo vinculación a efectos de PT.'},
+    {t:'[PT-Criterio 8] ¿Existe vinculación por JURISDICCIÓN DE BAJA TRIBUTACIÓN? — Una de las partes reside o está constituida en un territorio de nula o baja imposición, o en una jurisdicción calificada como no cooperante según la lista vigente de la DGT.',ref:'Decreto 37898-H Art. 3 inciso h) / Lista DGT jurisdicciones no cooperantes / BEPS Acción 5',r:'Las transacciones con entidades en jurisdicciones de baja imposición son objeto de mayor escrutinio tributario y están sujetas a todas las obligaciones PT del Decreto 37898-H.'}
+  ]},
+  {id:'legal',nombre:'Área Legal / Comercial',peso:0.20,color:'#059669',ico:'📋',
+   desc:'Personería jurídica, libros corporativos, contratos, permisos, litigios, protección de datos y cumplimiento digital.',
+   preguntas:[
+    {t:'¿La personería jurídica está vigente y al día en el Registro de Personas Jurídicas del Registro Nacional?',ref:'Código de Comercio Arts. 18-31 / Registro Nacional CR',r:'Una personería caducada imposibilita contratar, obtener crédito y realizar trámites.'},
+    {t:'¿La denominación social, domicilio y órganos de administración están actualizados en el Registro Público?',ref:'Código de Comercio Art. 18 / Ley 3284',r:'Los datos desactualizados pueden generar problemas de validez en contratos y notificaciones.'},
+    {t:'¿Los libros corporativos (Actas Junta General, Actas Junta Directiva) están al día, legalizados y custodiados?',ref:'Código de Comercio Arts. 176-193',r:'La ausencia o desactualización puede invalidar acuerdos societarios y generar responsabilidad de directores.'},
+    {t:'¿El Libro de Registro de Accionistas está actualizado y refleja la composición accionaria real vigente?',ref:'Código de Comercio Art. 156',r:'Un registro desactualizado puede generar disputas de titularidad en M&A o financiamiento.'},
+    {t:'¿Los contratos con clientes, proveedores estratégicos y arrendamientos están vigentes y por escrito?',ref:'Código Civil / Código de Comercio Art. 440 y ss.',r:'Los contratos verbales o vencidos generan incertidumbre jurídica y dificultad probatoria.'},
+    {t:'¿La empresa NO tiene litigios judiciales o arbitrales activos ni contingencias legales significativas no provisionadas?',ref:'NIIF para PYMES Sección 21 / Registro Judicial CR',r:'Los litigios ocultos representan pasivos contingentes y daño reputacional.'},
+    {t:'¿La empresa cuenta con Patente Municipal vigente para su actividad comercial?',ref:'Ley de Impuesto sobre Patentes / Código Municipal Art. 79',r:'La operación sin patente genera multas, cierres y afecta la imagen ante socios e inversores.'},
+    {t:'¿El Permiso Sanitario de Funcionamiento del Ministerio de Salud está vigente (si aplica)?',ref:'Ley General de Salud / Decreto de Permisos Sanitarios',r:'La falta de permiso sanitario expone a cierre temporal y multas significativas.'},
+    {t:'¿La empresa cumple con las obligaciones ambientales y cuenta con permisos de SETENA o SINAC vigentes (si aplica)?',ref:'Ley Orgánica del Ambiente / SETENA Decreto 31849',r:'El incumplimiento ambiental puede derivar en paralización de operaciones y responsabilidad penal.'},
+    {t:'¿Las marcas, nombres comerciales u otros derechos de propiedad intelectual están registrados y vigentes (si aplica)?',ref:'Ley 7978 de Marcas y Otros Signos Distintivos',r:'La falta de registro facilita la usurpación y priva a la empresa de activos intangibles de valor.'},
+    {t:'¿La empresa cuenta con una política de protección de datos personales implementada conforme a la Ley 8968, incluyendo registro ante PRODHAB, cláusulas de confidencialidad y mecanismos para el ejercicio de derechos de los titulares?',ref:'Ley 8968 Protección de la Persona frente al Tratamiento de sus Datos Personales / PRODHAB / Reglamento Ejecutivo 37554-JP',r:'El incumplimiento de la Ley 8968 puede generar multas de hasta ₡22 millones y responsabilidad civil. El tratamiento de datos sin base legal válida es especialmente riesgoso con clientes y empleados.'},
+    {t:'¿Los contratos con clientes, proveedores estratégicos y empleados clave incluyen cláusulas de confidencialidad, protección de datos, gestión de incidentes de seguridad informática y atribución de responsabilidades en caso de brecha de datos?',ref:'Ley 8968 Art. 5 / OCDE Guidelines on Data Protection / Mejores prácticas ISO 27001',r:'La ausencia de cláusulas contractuales de ciberseguridad expone a la empresa a litigios sin soporte documental en caso de brecha. Es requisito en cualquier proceso de M&A o financiamiento.'}
+  ]},
+  {id:'laboral',nombre:'Área Laboral',peso:0.15,color:'#d97706',ico:'👥',
+   desc:'Relaciones laborales, CCSS, INS, Código de Trabajo y obligaciones patronales en Costa Rica.',
+   preguntas:[
+    {t:'¿Todos los colaboradores cuentan con contrato individual de trabajo por escrito, vigente y conforme al Código de Trabajo?',ref:'Código de Trabajo Art. 24 y ss.',r:'La ausencia de contratos genera presunciones a favor del trabajador y dificulta la defensa patronal.'},
+    {t:'¿La empresa está inscrita como patrono ante la CCSS y las cuotas están completamente al día sin deudas en cobro?',ref:'Ley 17 CCSS / Arts. 31-36 Reglamento del Seguro de Salud',r:'La morosidad con la CCSS genera intereses del 1.5% mensual y posible cierre del negocio.'},
+    {t:'¿Los salarios declarados a la CCSS coinciden exactamente con los salarios realmente pagados a los colaboradores?',ref:'Ley 17 CCSS Art. 31 / Código de Trabajo',r:'La subdeclaración salarial constituye fraude previsional con sanciones civiles y penales.'},
+    {t:'¿Todos los colaboradores perciben igual o superior al salario mínimo legal establecido por decreto para su categoría?',ref:'Decretos de Salarios Mínimos del MTSS',r:'El pago por debajo del mínimo es infracción laboral, genera demandas y daño reputacional.'},
+    {t:'¿El control de vacaciones está documentado, al día y cumple con el mínimo legal de 2 semanas por cada 50 semanas trabajadas?',ref:'Código de Trabajo Arts. 153-162',r:'Las vacaciones no otorgadas generan pasivos laborales acumulados exigibles con intereses.'},
+    {t:'¿El aguinaldo del último período ha sido pagado correctamente en el mes de diciembre?',ref:'Ley de Aguinaldo (Ley 1835)',r:'El impago es infracción laboral con multa y puede derivar en demanda colectiva.'},
+    {t:'¿La empresa tiene vigente la Póliza de Riesgos del Trabajo con el INS conforme a la Ley 6727 con planilla actualizada?',ref:'Ley 6727 del INS / Código de Trabajo Arts. 193-309',r:'Sin póliza, en caso de accidente la empresa asume todos los costos de manera directa.'},
+    {t:'¿No existen demandas laborales activas ni pasivos laborales (cesantía, liquidaciones) sin provisionar?',ref:'Código de Trabajo / NIIF para PYMES Sección 28',r:'Los pasivos ocultos pueden representar cargas financieras significativas no reflejadas en el balance.'},
+    {t:'¿El Reglamento Interno de Trabajo está elaborado, homologado ante el MTSS y comunicado a los colaboradores?',ref:'Código de Trabajo Arts. 67-71 / Decreto MTSS',r:'Sin reglamento homologado se dificulta la aplicación de medidas disciplinarias y puede invalidarse un despido.'},
+    {t:'¿Se realizan correctamente los aportes al FCL y al ROP conforme a la Ley de Protección al Trabajador (Ley 7983)?',ref:'Ley 7983 de Protección al Trabajador',r:'El incumplimiento genera deudas con operadoras de pensiones y responsabilidad ante la SUPEN.'}
+  ]},
+  {id:'gobernanza',nombre:'Gobierno Corporativo',peso:0.10,color:'#dc2626',ico:'🏢',
+   desc:'Estructura de control, transparencia, AML (Ley 7786), supervisión interna y sostenibilidad ESG.',
+   preguntas:[
+    {t:'¿La estructura de propiedad está documentada y los beneficiarios finales están identificados y reportados al BCCR conforme a la Ley 9416?',ref:'Ley 9416 Capítulo VII / BCCR Registro de Transparencia',r:'El incumplimiento de reportar beneficiarios finales al BCCR genera multas y riesgo AML/LAFT.'},
+    {t:'¿La Junta Directiva sesiona formalmente con actas documentadas y con una frecuencia mínima anual?',ref:'Código de Comercio Arts. 188-193',r:'La falta de sesiones documentadas debilita la gobernanza y genera responsabilidad personal de directores.'},
+    {t:'¿La empresa cuenta con un Gerente o Administrador designado formalmente con poderes inscritos en el Registro Público?',ref:'Código de Comercio Art. 189 / Registro Nacional',r:'Un poder no inscrito puede ser cuestionado en actos jurídicos y limitar la operación cotidiana.'},
+    {t:'¿Existen procedimientos formales de control interno (aprobación de gastos, segregación de funciones, conciliaciones)?',ref:'COSO ERM / Mejores prácticas CGAI',r:'La ausencia de controles internos facilita el fraude, errores contables y pérdida de activos.'},
+    {t:'¿La empresa ha implementado una política de prevención de legitimación de capitales conforme a la Ley 7786 y sus reformas?',ref:'Ley 7786 y reformas (Ley 9449, Ley 9699) / ICD',r:'El incumplimiento expone a sanciones administrativas, penales y reputacionales graves.'},
+    {t:'¿La empresa cuenta con auditoría externa o revisión independiente de los estados financieros por un CPA externo?',ref:'Ley 1038 CCPA / SUGEF (si aplica)',r:'Sin auditoría independiente se reduce la confianza de inversionistas, bancos y socios.'},
+    {t:'¿Existen políticas documentadas para la gestión de conflictos de interés de directivos y funcionarios clave?',ref:'Código de Comercio / Mejores prácticas GC-OCDE',r:'La ausencia facilita decisiones en beneficio personal en detrimento de la empresa.'},
+    {t:'¿La empresa dispone de seguros de responsabilidad civil y cobertura de riesgos patrimoniales vigentes?',ref:'Ley 12 INS / Código de Comercio',r:'La falta de cobertura expone el patrimonio empresarial a pérdidas catastróficas.'},
+    {t:'[CSRD SCREENING] ¿La empresa exporta bienes o servicios a la Unión Europea, recibe inversión de entidades de la UE, o forma parte de la cadena de valor de una empresa sujeta a la Directiva CSRD 2022/2464/UE? [Marque N/A si no aplica]',ref:'CSRD Directiva 2022/2464/UE / ESRS / ISSB / GRI',r:'Las empresas en la cadena de valor de grupos sujetos a CSRD pueden tener obligaciones de reporte ESG. La no identificación oportuna genera sorpresas regulatorias en relaciones comerciales con socios europeos.'},
+    {t:'¿La empresa ha identificado y documentado los riesgos y oportunidades materiales relacionados con la sostenibilidad que pueden afectar su modelo de negocio (riesgos de transición, cadena de valor, reputacionales), conforme a NIIF S1 / IFRS S1?',ref:'NIIF S1 (IFRS S1) Requerimientos Generales / ISSB Junio 2023 / TCFD Framework / ESRS 1',r:'La identificación de materialidad de sostenibilidad es el primer paso para cualquier programa ESG. Su ausencia es señal de debilidad en la gestión de riesgos no financieros.'},
+    {t:'¿La empresa ha evaluado y documentado su exposición a riesgos físicos climáticos (eventos extremos, cambio en precipitaciones) y riesgos de transición climática (regulación de carbono, cambios tecnológicos), conforme a NIIF S2 / IFRS S2?',ref:'NIIF S2 (IFRS S2) Divulgaciones Relacionadas con el Clima / TCFD / ISSB Junio 2023 / ESRS E1',r:'Los riesgos climáticos pueden tener impacto material en activos, operaciones y cadena de suministro. Su no documentación es una brecha que los bancos e inversionistas cada vez más señalan.'},
+    {t:'¿La empresa cuenta con una estrategia de sostenibilidad documentada con métricas, metas y responsables, reportada a la máxima autoridad al menos anualmente, conforme a los 4 pilares TCFD?',ref:'NIIF S1 Pilares TCFD (Gobernanza, Estrategia, Gestión de Riesgos, Métricas y Metas) / GRI Standards 2021',r:'Una estrategia ESG documentada mejora el acceso a financiamiento verde, diferencia ante clientes exigentes y es base para reportes de sostenibilidad.'}
+  ]},
+  {id:'internacional',nombre:'Estructura Internacional',peso:0.15,color:'#0369a1',ico:'🌐',
+   desc:'Accionistas en el exterior, beneficiario final (Ley 9416), CRS/FATCA, PT offshore y AML/LAFT transfronterizo. N/A global si no hay estructura internacional.',
+   preguntas:[
+    {t:'[GATEWAY] ¿La empresa o grupo tiene accionistas, socios o entidades vinculadas en el exterior, o realiza operaciones transfronterizas relevantes (pagos, cobros, remesas, dividendos al exterior)? [Marque N/A si no aplica — la sección no afecta el score global]',ref:'CNPT Art. 81 bis / Decreto 37898-H / BEPS-OCDE / Ley 9416',r:'Si no existe ningún nexo internacional (100% propiedad y operación costarricense sin transacciones al exterior), toda la sección puede marcarse N/A sin penalización en el score.'},
+    {t:'¿La estructura de propiedad identifica al beneficiario final último (persona física) y éste ha sido debidamente reportado al Registro de Transparencia y Beneficiario Final del BCCR, incluyendo socios o accionistas en el exterior?',ref:'Ley 9416 Capítulo VII Arts. 27-37 / BCCR Registro de Transparencia / FATF Recomendación 24',r:'La omisión del reporte de beneficiario final es una de las infracciones más frecuentes y de mayor impacto reputacional en procesos de due diligence, auditorías AML y financiamiento internacional.'},
+    {t:'¿Existe un organigrama corporativo actualizado (máximo 12 meses) que documenta todas las entidades del grupo con porcentaje de participación, jurisdicción de constitución, representante legal y rol funcional?',ref:'CNPT Art. 81 bis / Decreto 37898-H Art. 4 / NIIF para PYMES Sección 9 / BEPS Acción 13 (CbCR)',r:'La ausencia de organigrama corporativo actualizado es la señal de alerta más frecuente en due diligence de M&A e internacionalización. Es documento base para PT, AML y gobernanza.'},
+    {t:'¿Si la empresa pertenece a un grupo con entidades en jurisdicciones de baja tributación o secreto bancario (Panamá, BVI, Delaware, Islas Caimán, etc.), estas entidades tienen propósito económico real y sustancia demostrable, más allá del ahorro fiscal?',ref:'BEPS Acción 5 (Harmful Tax Practices) / CNPT Art. 81 bis / Marco Inclusivo OCDE / Pillar Two',r:'Las estructuras offshore sin sustancia económica real son objeto de impugnación tributaria, presunciones de fraude y sanciones. La DGT puede desconocer los gastos pagados a entidades sin sustancia.'},
+    {t:'¿Las entidades del grupo en el exterior cuentan con empleados propios, activos tangibles en operación y contratos comerciales reales, y NO son estructuras formales vacías (shell companies) sin operación propia?',ref:'FATF Recomendación 24 / BEPS Acciones 5 y 6 / Ley 7786 Arts. 14-17 (AML/CFT)',r:'Las shell companies sin sustancia son el primer indicador en auditorías AML y fiscales internacionales. Su uso puede constituir fraude fiscal y violación de normas AML.'},
+    {t:'¿Las cuentas bancarias en el extranjero y los activos fuera de Costa Rica están debidamente declarados ante la DGT y el BCCR, conforme a las obligaciones de revelación de activos en el exterior vigentes?',ref:'CNPT Art. 53 / Ley 9416 / CRS-OCDE (Common Reporting Standard) / FATCA IGA CR-EE.UU.',r:'La no declaración de activos en el exterior es constitutiva de evasión fiscal. Con el CRS y FATCA, las autoridades tributarias de más de 100 países intercambian información bancaria automáticamente.'},
+    {t:'¿La empresa o sus entidades vinculadas financieras cumplen con las obligaciones de reporte bajo el CRS (Common Reporting Standard / OCDE) o FATCA (para entidades con nexo con EE.UU.), según los IGA suscritos?',ref:'CRS-OCDE MCAA / FATCA IGA CR-EE.UU. 2013 / Ley 9416 Arts. 105-115 / SUGEF 12-10',r:'El incumplimiento CRS/FATCA puede derivar en sanciones de instituciones financieras internacionales y alertas de cumplimiento que bloquean cuentas bancarias corporativas.'},
+    {t:'¿Las remesas al exterior (honorarios, regalías, intereses, servicios técnicos, dividendos, arrendamientos) han sido sujetas a retención en la fuente del 15% conforme a la Ley 7092 (LISR), declaradas en D-103 y pagadas oportunamente?',ref:'Ley 7092 (LISR) Arts. 23 y 59 / Decreto 37898-H (partes vinculadas) / Resolución DGT retenciones',r:'La omisión de retenciones sobre remesas al exterior es una de las contingencias fiscales más frecuentes en empresas con estructura internacional. Genera deuda tributaria más intereses y multas.'},
+    {t:'¿Los pagos al exterior por servicios gerenciales, licencias, regalías, intereses o servicios técnicos están respaldados con contratos escritos, y el precio pactado cumple con el principio arm\'s length documentado?',ref:'CNPT Art. 81 bis / Decreto 37898-H Arts. 5-8 / BEPS Acciones 8-10 / OCDE TP Guidelines 2022',r:'Los contratos sin precios arm\'s length o sin documentación son impugnables por la DGT. El pago de regalías o servicios gerenciales a vinculadas exteriores sin EPT es señal de alerta en auditorías.'},
+    {t:'¿La empresa NO realiza transacciones relevantes con entidades en jurisdicciones no cooperantes, de baja tributación o en listas de alto riesgo AML/CFT según la DGT y el GAFI/FATF? [Marque N/A si no aplica]',ref:'Lista DGT CR jurisdicciones no cooperantes / BEPS Marco Inclusivo / FATF lista gris y negra 2024',r:'Las transacciones con jurisdicciones en listas negras del FATF generan bloqueos bancarios automáticos y obligaciones de reporte de operaciones sospechosas, independientemente de la naturaleza de la transacción.'},
+    {t:'¿Las transferencias internacionales de fondos cumplen protocolos AML/LAFT: origen lícito documentado, reportes a la UIF-ICD cuando corresponde, y la empresa NO tiene exposición a entidades en listas de sanciones internacionales (OFAC/SDN, ONU, UE)?',ref:'Ley 7786 y reformas (Ley 9449, 9699) / ICD / OFAC SDN List / ONU Consolidada / Directiva UE 6AMLD',r:'Las transacciones con entidades listadas en OFAC/SDN pueden generar sanciones extraterritoriales severas incluyendo bloqueo de acceso al sistema financiero en dólares (USD correspondent banking).'},
+    {t:'¿Los dividendos, utilidades o retiros de capital enviados al exterior a socios extranjeros han sido correctamente sujetos a retención (15% Ley 7092), reportados al Ministerio de Hacienda (D-103), y NO existen acuerdos no documentados de distribución de beneficios al exterior?',ref:'Ley 7092 Art. 59 / CNPT Art. 81 bis / Decreto 37898-H / Ley 7786 (AML en distribuciones informales)',r:'La distribución informal de dividendos al exterior sin retención es evasión fiscal. Los acuerdos verbales o no escritos son especialmente vulnerables en procesos de fiscalización tributaria y due diligence.'}
+  ]}
+];
+
+
+const DB_KEY='ddue_cr_v14';
+let DB={version:4,clientes:[],grupos:[]};
+function dbLoad(){
+  try{
+    // Try new key first
+    let r=localStorage.getItem(DB_KEY);
+    if(r){DB=JSON.parse(r);}
+    else{
+      // Migrate from v2 if exists
+      const old=localStorage.getItem('ddue_cr_v2');
+      if(old){const d=JSON.parse(old);DB={version:3,clientes:d.clientes||[],grupos:[]};}
+    }
+    if(!DB.grupos)DB.grupos=[];
+    if(DB.version<4)DB.version=4;
+  }catch(e){}
+}
+function dbSave(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB));}catch(e){alert('Error al guardar: '+e.message);}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function dbFindByCedula(c){return DB.clientes.find(x=>x.empresa.cedula===c.trim());}
+function dbGetCliente(id){return DB.clientes.find(c=>c.id===id);}
+function dbUpsertCliente(empresa,evalData){
+  let cl=dbFindByCedula(empresa.cedula);
+  if(!cl){cl={id:uid(),empresa:{...empresa},evaluaciones:[],seguimientos:[]};DB.clientes.push(cl);}
+  else cl.empresa={...empresa};
+  const evalId=uid();
+  const scores=calcAllScores(evalData.resp);
+  cl.evaluaciones.push({id:evalId,fecha:empresa.fecha,evaluador:empresa.evaluador,resp:{...evalData.resp},obs:{...evalData.obs},fileNames:{...evalData.fileNames},scores});
+  dbSave();return{clienteId:cl.id,evalId};
+}
+function dbAddSeguimiento(clienteId,segData){
+  const cl=dbGetCliente(clienteId);if(!cl)return;
+  const segId=uid();
+  const scores=calcScoresSeg(segData.evalRef,clienteId,segData.items);
+  cl.seguimientos.push({id:segId,evalRef:segData.evalRef,fecha:segData.fecha,evaluador:segData.evaluador,items:{...segData.items},scores});
+  dbSave();return segId;
+}
+function exportarDB(){
+  const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(b);const a=document.createElement('a');
+  a.href=u;a.download='ddue_backup_'+new Date().toISOString().split('T')[0]+'.json';
+  a.click();URL.revokeObjectURL(u);
+}
+function importarDB(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{try{const d=JSON.parse(e.target.result);if(!d.clientes)throw new Error('Formato inválido');
+    if(confirm('¿Importar '+d.clientes.length+' clientes?')){
+      d.clientes.forEach(nc=>{if(!DB.clientes.find(c=>c.id===nc.id))DB.clientes.push(nc);});
+      dbSave();render();}
+  }catch(err){alert('Error: '+err.message);}};
+  r.readAsText(file);input.value='';
+}
+
+const S={paso:'inicio',clienteId:null,evalId:null,
+  empresa:{nombre:'',cedula:'',actividad:'',sector:'Comercio',fecha:'',evaluador:''},
+  resp:{},obs:{},files:{},
+  segClienteId:null,segEvalRef:null,segItems:{},segFecha:'',segEval:''};
+
+function nuevaEval(){
+  S.paso='portada';S.resp={};S.obs={};S.files={};
+  S.empresa={nombre:'',cedula:'',actividad:'',sector:'Comercio',fecha:new Date().toISOString().split('T')[0],evaluador:''};
+  S.clienteId=null;S.evalId=null;render();
+}
+
+function kk(a,i){return a+'_'+i;}
+function scoreAreaFromResp(areaId,resp){
+  const area=AREAS.find(a=>a.id===areaId);let tot=0,max=0;
+  area.preguntas.forEach((_,i)=>{const v=resp[kk(areaId,i)];if(!v||v==='na')return;max+=2;if(v==='si')tot+=2;else if(v==='parcial')tot+=1;});
+  return max>0?parseFloat((tot/max*100).toFixed(1)):null;
+}
+function calcAllScores(resp){
+  const sc={};let wsum=0,sum=0;
+  AREAS.forEach(a=>{const s=scoreAreaFromResp(a.id,resp);sc[a.id]=s;if(s!==null){sum+=s*a.peso;wsum+=a.peso;}});
+  sc.global=wsum>0?parseFloat((sum/wsum).toFixed(1)):0;return sc;
+}
+function calcScoresSeg(evalId,clienteId,segItems){
+  const cl=dbGetCliente(clienteId);const ev=cl?.evaluaciones.find(e=>e.id===evalId);
+  if(!ev)return calcAllScores({});
+  const effResp={...ev.resp};
+  Object.entries(segItems).forEach(([key,item])=>{
+    if(item.status==='resuelto')effResp[key]='si';
+    else if(item.status==='en_progreso')effResp[key]='parcial';
+    else if(item.status==='empeoró')effResp[key]='no';
+  });
+  return calcAllScores(effResp);
+}
+function scoreArea(areaId){return scoreAreaFromResp(areaId,S.resp);}
+function scoreGlobal(){return calcAllScores(S.resp).global;}
+function riesgo(sc){
+  if(sc===null||sc===undefined)return{lbl:'Sin datos',cls:'b-alt',color:'#dc2626',bg:'#fee2e2'};
+  if(sc>=80)return{lbl:'Bajo / Satisfactorio',cls:'b-ok',color:'#16a34a',bg:'#dcfce7'};
+  if(sc>=60)return{lbl:'Moderado',cls:'b-mod',color:'#d97706',bg:'#fef9c3'};
+  if(sc>=40)return{lbl:'Significativo',cls:'b-sig',color:'#ea580c',bg:'#ffedd5'};
+  return{lbl:'Alto / Crítico',cls:'b-alt',color:'#dc2626',bg:'#fee2e2'};
+}
+function fmt(n){return n!=null?parseFloat(n).toFixed(1)+'%':'—';}
+function pctRespArea(areaId){const a=AREAS.find(x=>x.id===areaId);const r=a.preguntas.filter((_,i)=>!!S.resp[kk(areaId,i)]).length;return{r,t:a.preguntas.length};}
+function totalResp(){let r=0,t=0;AREAS.forEach(a=>{const x=pctRespArea(a.id);r+=x.r;t+=x.t;});return{r,t};}
+function progreso(){
+  const tot=AREAS.length+2;
+  if(S.paso==='portada')return 5;if(S.paso==='inicio')return 0;
+  if(S.paso==='resultados')return(AREAS.length+1)/tot*100;if(S.paso==='informe')return 100;
+  if(S.paso.startsWith('area-')){const i=AREAS.findIndex(a=>a.id===S.paso.replace('area-',''));return(i+1)/tot*100;}
+  return 0;
+}
+function areaCompletada(areaId){return AREAS.find(a=>a.id===areaId).preguntas.every((_,i)=>!!S.resp[kk(areaId,i)]);}
+function buildChecklist(resp){
+  const items=[];
+  AREAS.forEach(area=>{area.preguntas.forEach((p,i)=>{const key=kk(area.id,i),v=resp[key];
+    if(v==='no'||v==='parcial')items.push({key,t:p.t,val:v,areaId:area.id,areaN:area.nombre,peso:(area.peso*100).toFixed(0),crit:area.peso*(v==='no'?2:1)});
+  });});
+  return items.sort((a,b)=>b.crit-a.crit);
+}
+
+let chartInst=null,chartInst2=null;
+function goTo(paso){S.paso=paso;render();window.scrollTo(0,0);}
+function render(){
+  document.getElementById('pbf').style.width=progreso()+'%';
+  ['inicio','nueva','grupos'].forEach(n=>document.getElementById('nav-'+n)?.classList.remove('active-nav'));
+  if(S.paso==='grupos'||S.paso==='grupo-detalle'||S.paso==='grupo-form')document.getElementById('nav-grupos')?.classList.add('active-nav');
+  if(S.paso==='inicio')document.getElementById('nav-inicio')?.classList.add('active-nav');
+  const app=document.getElementById('app');
+  if(S.paso==='inicio')app.innerHTML=htmlInicio();
+  else if(S.paso==='portada')app.innerHTML=htmlPortada();
+  else if(S.paso.startsWith('area-')){const i=AREAS.findIndex(a=>a.id===S.paso.replace('area-',''));app.innerHTML=htmlArea(i);}
+  else if(S.paso==='resultados'){app.innerHTML=htmlResultados();setTimeout(drawRadar,120);}
+  else if(S.paso==='informe')app.innerHTML=htmlInforme();
+  else if(S.paso==='cliente'){app.innerHTML=htmlClienteDetalle();setTimeout(()=>drawTrend(),150);}
+  else if(S.paso==='seguimiento')app.innerHTML=htmlSeguimiento();
+  else if(S.paso==='grupos')app.innerHTML=htmlGrupos();
+  else if(S.paso==='grupo-detalle')app.innerHTML=htmlGrupoDetalle();
+  else if(S.paso==='grupo-form')app.innerHTML=htmlGrupoForm();
+  bindFiles();
+}
+function bindFiles(){
+  document.querySelectorAll('input[type=file][data-key]').forEach(el=>{
+    el.addEventListener('change',e=>{const key=e.target.dataset.key;const nf=Array.from(e.target.files).map(f=>({name:f.name,size:f.size}));if(!S.files[key])S.files[key]=[];S.files[key].push(...nf);render();});
+  });
+}
+
+function htmlInicio(){
+  if(DB.clientes.length===0)return`<div class="empty"><div class="empty-ico">📂</div><div class="empty-t">No hay clientes registrados</div><div class="empty-s">Inicie una nueva evaluación para crear el primer expediente.</div><button class="btn btn-pr" onclick="nuevaEval()">➕ Nueva Evaluación</button></div>`;
+  const rows=DB.clientes.map(cl=>{
+    const evals=cl.evaluaciones||[],segs=cl.seguimientos||[];
+    const all=[...evals.map(e=>({...e,tipo:'eval'})),...segs.map(s=>({...s,tipo:'seg'}))];
+    all.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+    const last=all[0];const lastScore=last?.scores?.global;const rv=riesgo(lastScore);
+    const pendItems=last?buildChecklist(last.tipo==='eval'?last.resp:(()=>{const ev=evals.find(e=>e.id===last.evalRef)||evals[evals.length-1];return ev?ev.resp:{};})()).length:0;
+    return`<div class="cl-item"><div class="cl-avatar">${cl.empresa.nombre.charAt(0).toUpperCase()}</div>
+      <div class="cl-info"><div class="cl-name">${esc(cl.empresa.nombre)}</div>
+      <div class="cl-sub">Cédula: ${esc(cl.empresa.cedula)} · ${esc(cl.empresa.sector||'')} · ${evals.length} evaluación${evals.length!==1?'es':''}, ${segs.length} seguimiento${segs.length!==1?'s':''}</div>
+      ${last?`<div class="cl-sub" style="margin-top:2px">Último registro: ${last.fecha} · ${pendItems} hallazgo${pendItems!==1?'s':''} pendiente${pendItems!==1?'s':''}</div>`:''}</div>
+      <div class="cl-scores"><div><div class="cl-score-val" style="color:${rv.color}">${fmt(lastScore)}</div><span class="srisk ${rv.cls}">${rv.lbl}</span></div></div>
+      <div class="cl-btns"><button class="btn btn-sc btn-sm" onclick="verCliente('${cl.id}')">📋 Detalle</button>
+      <button class="btn btn-ok btn-sm" onclick="iniciarSeguimiento('${cl.id}')">📅 Seguimiento</button>
+      <button class="btn-xs btn" style="background:#fee2e2;color:#991b1b;border:none" onclick="eliminarCliente('${cl.id}',event)">🗑️</button></div></div>`;
+  }).join('');
+  return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div><div style="font-size:1.3rem;font-weight:900;color:var(--pr)">📂 Base de Clientes</div>
+    <div style="font-size:.85rem;color:var(--muted)">${DB.clientes.length} empresa${DB.clientes.length!==1?'s':''} en el sistema</div></div>
+    <button class="btn btn-pr" onclick="nuevaEval()">➕ Nueva Evaluación</button></div>${rows}`;
+}
+function verCliente(id){S.clienteId=id;S.paso='cliente';render();}
+function eliminarCliente(id,e){
+  e.stopPropagation();const cl=dbGetCliente(id);if(!cl)return;
+  if(confirm('¿Eliminar el expediente de "'+cl.empresa.nombre+'"? Esta acción no se puede deshacer.')){
+    DB.clientes=DB.clientes.filter(c=>c.id!==id);dbSave();render();
+  }
+}
+function iniciarSeguimiento(clienteId){
+  const cl=dbGetCliente(clienteId);
+  if(!cl||!cl.evaluaciones.length){alert('Este cliente no tiene evaluaciones aún. Realice primero una evaluación completa.');return;}
+  S.segClienteId=clienteId;const lastEval=cl.evaluaciones[cl.evaluaciones.length-1];
+  S.segEvalRef=lastEval.id;S.segItems={};S.segFecha=new Date().toISOString().split('T')[0];S.segEval='';
+  S.paso='seguimiento';render();
+}
+
+function htmlClienteDetalle(){
+  const cl=dbGetCliente(S.clienteId);if(!cl)return'<div class="empty"><div class="empty-t">Cliente no encontrado</div></div>';
+  const evals=cl.evaluaciones||[],segs=cl.seguimientos||[];
+  const timeline=[...evals.map(e=>({...e,tipo:'eval'})),...segs.map(s=>({...s,tipo:'seg'}))].sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
+  let prevScore=null;
+  const tRows=timeline.map(entry=>{
+    const sc=entry.scores?.global,rv=riesgo(sc);
+    const delta=prevScore!==null&&sc!==null?sc-prevScore:null;
+    const dArrow=delta===null?'—':delta>0?`<span style="color:var(--ok)">↑ +${delta.toFixed(1)}</span>`:delta<0?`<span style="color:var(--err)">↓ ${delta.toFixed(1)}</span>`:`<span style="color:var(--muted)">→ 0</span>`;
+    prevScore=sc;
+    return`<div class="trend-row"><div class="trend-date">${entry.fecha}</div>
+      <span class="trend-type ${entry.tipo==='eval'?'tt-eval':'tt-seg'}">${entry.tipo==='eval'?'Evaluación':'Seguimiento'}</span>
+      <div style="flex:1;font-size:.78rem;color:var(--muted);padding:0 10px">${esc(entry.evaluador)}</div>
+      <div class="trend-bar-wrap"><div class="trend-bar-fill" style="width:${sc||0}%;background:${rv.color}"></div></div>
+      <div class="trend-score" style="color:${rv.color}">${fmt(sc)}</div>
+      <div style="min-width:60px;text-align:center;font-size:.8rem;font-weight:700">${dArrow}</div>
+      <div style="display:flex;gap:5px">
+        ${entry.tipo==='eval'?`<button class="btn btn-sc btn-xs" onclick="verInformeEval('${cl.id}','${entry.id}')">Ver</button>`:''}
+        <button class="btn btn-xs" style="background:#fee2e2;color:#991b1b;border:none" onclick="eliminarEntrada('${cl.id}','${entry.id}','${entry.tipo}',event)">🗑️</button>
+      </div></div>`;
+  }).join('');
+  const lastEntry=timeline.length?timeline[timeline.length-1]:null;
+  const areaRows=AREAS.map(a=>{const sc=lastEntry?.scores?.[a.id],rv=riesgo(sc);
+    return`<tr><td>${a.ico} <strong>${a.nombre}</strong></td><td style="text-align:center">${(a.peso*100).toFixed(0)}%</td>
+      <td style="text-align:center;font-weight:900;color:${rv.color}">${fmt(sc)}</td>
+      <td style="text-align:center"><span class="srisk ${rv.cls}">${rv.lbl}</span></td></tr>`;
+  }).join('');
+  return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-sc btn-sm" onclick="goTo('inicio')">← Inicio</button>
+    <div style="flex:1"><div style="font-size:1.2rem;font-weight:900;color:var(--pr)">${esc(cl.empresa.nombre)}</div>
+    <div style="font-size:.8rem;color:var(--muted)">${esc(cl.empresa.cedula)} · ${esc(cl.empresa.actividad||'')} · ${esc(cl.empresa.sector||'')}</div></div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn btn-ok btn-sm" onclick="iniciarSeguimiento('${cl.id}')">📅 Nuevo Seguimiento</button>
+      <button class="btn btn-pr btn-sm" onclick="nuevaEvalParaCliente('${cl.id}')">➕ Nueva Evaluación</button>
+    </div></div>
+  <div class="card"><div class="sec-h">📈 Evolución Temporal</div>
+    ${timeline.length===0?'<p style="color:var(--muted);font-size:.88rem">Sin registros aún.</p>':
+    `<div style="border:1px solid var(--bdr);border-radius:8px;overflow:hidden;margin-bottom:16px">${tRows}</div>`}
+    ${timeline.length>=2?'<div class="chart-wrap-wide"><canvas id="trendChart"></canvas></div>':''}</div>
+  <div class="card"><div class="sec-h">📊 Puntuación por Área (Último Registro)</div>
+    ${lastEntry?`<table class="tbl"><thead><tr><th>Área</th><th style="text-align:center">Peso</th><th style="text-align:center">Score</th><th style="text-align:center">Nivel</th></tr></thead><tbody>${areaRows}</tbody></table>`:'<p style="color:var(--muted);font-size:.88rem">Sin datos.</p>'}
+  </div>`;
+}
+function nuevaEvalParaCliente(clienteId){
+  const cl=dbGetCliente(clienteId);if(!cl)return;
+  nuevaEval();S.empresa.nombre=cl.empresa.nombre;S.empresa.cedula=cl.empresa.cedula;
+  S.empresa.actividad=cl.empresa.actividad;S.empresa.sector=cl.empresa.sector;render();
+}
+function verInformeEval(clienteId,evalId){
+  const cl=dbGetCliente(clienteId);const ev=cl?.evaluaciones.find(e=>e.id===evalId);if(!ev)return;
+  S.empresa={...cl.empresa,fecha:ev.fecha,evaluador:ev.evaluador};
+  S.resp={...ev.resp};S.obs={...ev.obs};
+  S.files=Object.fromEntries(Object.entries(ev.fileNames||{}).map(([k,v])=>[k,v.map(n=>({name:n}))]));
+  S.clienteId=clienteId;S.evalId=evalId;goTo('informe');
+}
+function eliminarEntrada(clienteId,entryId,tipo,e){
+  e.stopPropagation();if(!confirm('¿Eliminar este registro?'))return;
+  const cl=dbGetCliente(clienteId);if(!cl)return;
+  if(tipo==='eval')cl.evaluaciones=cl.evaluaciones.filter(x=>x.id!==entryId);
+  else cl.seguimientos=cl.seguimientos.filter(x=>x.id!==entryId);
+  dbSave();render();setTimeout(()=>drawTrend(),150);
+}
+function drawTrend(){
+  if(chartInst2){chartInst2.destroy();chartInst2=null;}
+  if(!S.clienteId)return;const canvas=document.getElementById('trendChart');if(!canvas)return;
+  const cl=dbGetCliente(S.clienteId);if(!cl)return;
+  const all=[...(cl.evaluaciones||[]).map(e=>({...e,tipo:'eval'})),...(cl.seguimientos||[]).map(s=>({...s,tipo:'seg'}))];
+  all.sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));if(all.length<2)return;
+  const labels=all.map(x=>x.fecha);
+  const datasets=[{label:'Score Global',data:all.map(x=>x.scores?.global||0),borderColor:'#1b3a5c',backgroundColor:'rgba(27,58,92,.1)',tension:.3,borderWidth:2.5,fill:true,pointRadius:5,pointBackgroundColor:all.map(x=>x.tipo==='eval'?'#1b3a5c':'#16a34a')}];
+  AREAS.forEach(a=>{datasets.push({label:a.nombre,data:all.map(x=>x.scores?.[a.id]||0),borderColor:a.color,borderWidth:1.2,tension:.3,fill:false,pointRadius:3,borderDash:[4,3],hidden:true});});
+  chartInst2=new Chart(canvas,{type:'line',data:{labels,datasets},options:{scales:{y:{min:0,max:100,ticks:{stepSize:20}}},plugins:{legend:{display:true,position:'bottom',labels:{font:{size:10},padding:8}}},maintainAspectRatio:true}});
+}
+
+function htmlPortada(){
+  const e=S.empresa;
+  return`<div class="cover"><div class="cico">⚖️</div>
+  <div style="font-size:1.7rem;font-weight:900;color:var(--pr);margin-bottom:4px">Due Diligence Empresarial</div>
+  <div style="font-size:.95rem;color:var(--muted);margin-bottom:30px">Herramienta de Evaluación y Análisis de Riesgo · Costa Rica</div></div>
+  <div class="card"><div class="card-hd"><span class="achip" style="background:var(--pr)">IDENTIFICACIÓN</span><span class="at">Datos de la Empresa</span></div>
+  <div class="ibox">ℹ️ Si la empresa ya existe en el sistema, se agregará una nueva evaluación al expediente existente.</div>
+  <div class="util-row">
+    <div class="util-row-lbl">⚙️ Herramientas de carga rápida</div>
+    <button class="btn btn-sc btn-sm" onclick="descargarPlantillaExcel()">📥 Descargar Plantilla Excel</button>
+    <label class="btn btn-sc btn-sm" for="importExcelFile" style="cursor:pointer">📤 Importar desde Excel</label>
+    <input type="file" id="importExcelFile" accept=".xlsx,.xls" style="display:none" onchange="importarDesdeExcel(this)">
+    <label class="btn btn-sc btn-sm" for="certPdfFile" style="cursor:pointer">📄 Cargar Certificación PDF</label>
+    <input type="file" id="certPdfFile" accept=".pdf" style="display:none" onchange="parsearCertificacion(this)">
+  </div>
+  <div class="fg2">
+    <div class="fg"><label class="fl">Razón Social <span class="req">*</span></label><input class="fi" id="fN" value="${esc(e.nombre)}" placeholder="Empresa XYZ S.A."></div>
+    <div class="fg"><label class="fl">Cédula Jurídica <span class="req">*</span></label><input class="fi" id="fC" value="${esc(e.cedula)}" placeholder="3-101-XXXXXX"></div>
+    <div class="fg"><label class="fl">Actividad Económica <span class="req">*</span></label><input class="fi" id="fA" value="${esc(e.actividad)}" placeholder="Comercio al por mayor de..."></div>
+    <div class="fg"><label class="fl">Sector</label><select class="fi" id="fS">${['Comercio','Manufactura/Industria','Servicios','Construcción','Agro / Agroindustria','Tecnología','Turismo / Hospitalidad','Salud','Educación','Otro'].map(s=>`<option ${e.sector===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fl">Fecha de Evaluación <span class="req">*</span></label><input class="fi" type="date" id="fF" value="${e.fecha}"></div>
+    <div class="fg"><label class="fl">Evaluador <span class="req">*</span></label><input class="fi" id="fE" value="${esc(e.evaluador)}" placeholder="Nombre del evaluador"></div>
+  </div>
+  <div class="abar"><button class="btn btn-sc" onclick="goTo('inicio')">← Inicio</button><button class="btn btn-pr" onclick="iniciarEval()">Iniciar Evaluación →</button></div></div>
+  <div class="card" style="background:#f8fafc"><div class="sec-h">📌 Áreas y Ponderación</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px">
+    ${AREAS.map(a=>`<div style="background:#fff;border:1px solid var(--bdr);border-radius:8px;padding:11px;display:flex;gap:8px;align-items:center">
+      <div style="width:36px;height:36px;border-radius:7px;background:${a.color};display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">${a.ico}</div>
+      <div><div style="font-size:.83rem;font-weight:800">${a.nombre}</div><div style="font-size:.74rem;color:var(--muted)">${a.preguntas.length} preguntas · ${(a.peso*100).toFixed(0)}%</div></div></div>`).join('')}
+  </div></div>`;
+}
+function iniciarEval(){
+  const n=document.getElementById('fN').value.trim(),c=document.getElementById('fC').value.trim(),
+    a=document.getElementById('fA').value.trim(),f=document.getElementById('fF').value,ev=document.getElementById('fE').value.trim();
+  if(!n||!c||!a||!f||!ev){alert('Complete todos los campos obligatorios (*)');return;}
+  S.empresa={nombre:n,cedula:c,actividad:a,sector:document.getElementById('fS').value,fecha:f,evaluador:ev};
+  const existing=dbFindByCedula(c);if(existing)S.clienteId=existing.id;
+  goTo('area-'+AREAS[0].id);
+}
+
+function htmlArea(idx){
+  const area=AREAS[idx];const{r:nr,t:total}=pctRespArea(area.id);const sinR=total-nr;
+  const pills=`<div class="pnav no-print"><div class="spill ${S.paso==='portada'?'active':'done'}" onclick="goTo('portada')">Portada</div>
+    ${AREAS.map((a,i)=>{const isA=S.paso==='area-'+a.id,isDone=areaCompletada(a.id)&&!isA;
+      return`<div class="spill ${isA?'active':isDone?'done':''}" onclick="goTo('area-${a.id}')">${a.ico} ${a.nombre.replace('Área ','')}</div>`;}).join('')}
+    <div class="spill" onclick="goTo('resultados')">Resultados</div></div>`;
+  const qHtml=area.preguntas.map((p,i)=>{
+    const key=kk(area.id,i),v=S.resp[key]||'',obs=S.obs[key]||'',fa=S.files[key]||[];
+    return`<div class="qcard ${v?'answered':''}" id="qc_${key}">
+      <div class="qnum">${area.ico} Pregunta ${i+1} de ${total} · ${area.nombre}</div>
+      <div class="qtext">${p.t}</div>${p.ref?`<div class="qmeta">📌 ${p.ref}</div>`:''}
+      <div class="rbts">
+        <button class="rbt si ${v==='si'?'sel':''}" onclick="setR('${area.id}',${i},'si')">✓ Sí</button>
+        <button class="rbt parcial ${v==='parcial'?'sel':''}" onclick="setR('${area.id}',${i},'parcial')">~ Parcialmente</button>
+        <button class="rbt no ${v==='no'?'sel':''}" onclick="setR('${area.id}',${i},'no')">✗ No</button>
+        <button class="rbt na ${v==='na'?'sel':''}" onclick="setR('${area.id}',${i},'na')">N/A</button>
+      </div>
+      ${(v==='no'||v==='parcial')?`<div style="font-size:.73rem;color:var(--err);margin-bottom:6px;font-weight:600">⚠️ ${p.r}</div>`:''}
+      <textarea class="obs" placeholder="Observaciones / hallazgos..." data-key="${key}" onchange="setObs(this)">${esc(obs)}</textarea>
+      <div class="file-row"><label class="file-lbl" for="file_${key}">📎 Evidencia</label>
+        <input type="file" id="file_${key}" data-key="${key}" style="display:none" multiple>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">${fa.map((f,fi)=>`<div class="fchip"><span title="${esc(f.name)}">📄 ${esc(f.name)}</span><button onclick="rmFile('${key}',${fi})">×</button></div>`).join('')}</div>
+      </div></div>`;
+  }).join('');
+  const isLast=idx===AREAS.length-1;
+  return`${pills}<div class="card">
+    <div class="card-hd"><span class="achip" style="background:${area.color}">${area.ico} Área ${idx+1}/${AREAS.length}</span>
+      <span class="at">${area.nombre}</span><span class="aw">Pond. ${(area.peso*100).toFixed(0)}%</span></div>
+    <div class="ibox">ℹ️ ${area.desc}</div>
+    <div style="font-size:.76rem;color:var(--muted);margin-bottom:12px;display:flex;justify-content:space-between">
+      <span>Respondidas: <strong>${nr}</strong>/${total}</span>
+      ${sinR>0?`<span style="color:var(--warn)">⚠️ ${sinR} pendiente${sinR>1?'s':''}</span>`:'<span style="color:var(--ok)">✅ Área completa</span>'}
+    </div>${qHtml}
+    <div class="abar"><button class="btn btn-sc" onclick="goTo('${idx>0?'area-'+AREAS[idx-1].id:'portada'}')">&nbsp;← Atrás</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${sinR>0?`<span class="wbox" style="padding:8px 12px;margin:0">⚠️ ${sinR} sin responder</span>`:''}
+        <button class="btn btn-pr" onclick="goTo('${isLast?'resultados':'area-'+AREAS[idx+1].id}')">${isLast?'Ver Resultados ✓':'Siguiente: '+AREAS[idx+1].nombre+' →'}</button>
+      </div></div></div>`;
+}
+function setR(areaId,i,val){
+  const key=kk(areaId,i);S.resp[key]=val;
+  const qc=document.getElementById('qc_'+key);
+  if(qc){
+    qc.querySelectorAll('.rbt').forEach(b=>{b.classList.remove('sel');if(b.classList.contains(val))b.classList.add('sel');});
+    qc.classList.add('answered');
+    const ew=qc.querySelector('.risk-warn');if(ew)ew.remove();
+    const area=AREAS.find(a=>a.id===areaId);
+    if((val==='no'||val==='parcial')&&area.preguntas[i].r){
+      const d=document.createElement('div');d.className='risk-warn';
+      d.style.cssText='font-size:.73rem;color:var(--err);margin-bottom:6px;font-weight:600';
+      d.textContent='⚠️ '+area.preguntas[i].r;qc.querySelector('.rbts').after(d);
+    }
+  }
+  document.getElementById('pbf').style.width=progreso()+'%';
+}
+function setObs(el){S.obs[el.dataset.key]=el.value;}
+function rmFile(key,fi){if(S.files[key])S.files[key].splice(fi,1);render();}
+
+function htmlResultados(){
+  const global=scoreGlobal(),rv=riesgo(global);const items=buildChecklist(S.resp);
+  const{r:totalR,t:totalT}=totalResp();
+
+  const scorecards=AREAS.map(a=>{
+    const sc=scoreArea(a.id),rv2=riesgo(sc);const{r:nr,t}=pctRespArea(a.id);
+    const pct=sc||0;const isNA=sc===null;
+    return`<div class="scard" style="min-width:0">
+      <div class="scard-top" style="background:${a.color}"></div>
+      <div style="margin-top:6px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
+          <div style="font-size:.66rem;font-weight:800;color:${a.color};text-transform:uppercase;letter-spacing:.4px">${a.ico} ${a.nombre.replace('Área ','')}</div>
+          <div style="font-size:.63rem;color:var(--muted)">${nr}/${t}</div>
+        </div>
+        <div style="font-size:1.85rem;font-weight:900;color:${isNA?'#94a3b8':rv2.color};line-height:1.1">${isNA?'N/A':fmt(sc)}</div>
+        <span class="srisk ${isNA?'':rv2.cls}" style="${isNA?'background:#f1f5f9;color:#94a3b8;font-size:.62rem':'font-size:.62rem'}">${isNA?'Sin datos':rv2.lbl}</span>
+        <div style="font-size:.62rem;color:var(--muted);margin-top:4px">Pond. ${(a.peso*100).toFixed(0)}%</div>
+        <div class="sbar" style="margin-top:5px"><div class="sbar-f" style="width:${pct}%;background:${a.color}"></div></div>
+      </div></div>`;
+  }).join('');
+
+  let hallazgosHtml='';
+  if(items.length===0){
+    hallazgosHtml=`<div style="text-align:center;padding:28px;color:var(--ok)">
+      <div style="font-size:2.5rem;margin-bottom:8px">🎉</div>
+      <div style="font-weight:800;font-size:1.05rem">Sin incumplimientos detectados</div>
+      <div style="font-size:.85rem;color:var(--muted);margin-top:5px">Todos los factores evaluados presentan cumplimiento satisfactorio.</div></div>`;
+  } else {
+    const topItems=items.slice(0,25);
+    hallazgosHtml=topItems.map((it,idx)=>{
+      const pri=idx<Math.ceil(items.length*.25)?'A':idx<Math.ceil(items.length*.65)?'M':'B';
+      const priColor=pri==='A'?'var(--err)':pri==='M'?'var(--warn)':'#3b82f6';
+      const st=it.val==='no'?`<span class="cl-st b-alt">✗ No cumple</span>`:`<span class="cl-st b-mod">~ Parcial</span>`;
+      return`<div class="cli" style="border-left:3px solid ${priColor}">
+        <div class="pri-b p${pri}" style="background:${priColor};flex-shrink:0">${idx+1}</div>
+        <div class="cli-body"><div class="cli-q">${it.t}</div>
+          <div class="cli-a" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px">
+            <span style="font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:8px;background:${priColor}22;color:${priColor}">Prioridad ${pri==='A'?'Alta':pri==='M'?'Media':'Normal'}</span>
+            <span style="font-size:.68rem;color:var(--muted)">${it.areaN} · Peso ${it.peso}%</span>
+          </div>
+          ${S.obs[it.key]?`<div class="cli-obs" style="margin-top:4px">📝 ${esc(S.obs[it.key])}</div>`:''}
+        </div>${st}</div>`;
+    }).join('');
+    if(items.length>25) hallazgosHtml+=`<p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px">
+      +${items.length-25} hallazgos adicionales — disponibles en el informe completo</p>`;
+  }
+
+  return`
+  <div class="overall">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:.73rem;opacity:.75;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">Puntuación Global Ponderada · Due Diligence v14 · Costa Rica</div>
+        <div class="ov" style="font-size:3.8rem">${fmt(global)}</div>
+        <div class="or" style="background:${rv.bg};color:${rv.color};margin-top:10px;font-size:.92rem;padding:6px 18px">
+          ${rv.lbl==='Bajo / Satisfactorio'?'✅':rv.lbl==='Moderado'?'⚠️':'🔴'} Nivel de Exposición: <strong>${rv.lbl}</strong>
+        </div>
+        <div style="font-size:.76rem;opacity:.7;margin-top:8px">${esc(S.empresa.nombre||'—')} · ${S.empresa.fecha||'—'} · ${S.empresa.evaluador||'—'}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;text-align:center;font-size:.78rem;opacity:.85;margin-top:4px">
+        <div><div style="font-size:1.5rem;font-weight:900">${totalR}</div><div>Factores respondidos</div></div>
+        <div><div style="font-size:1.5rem;font-weight:900">${totalT}</div><div>Factores totales</div></div>
+        <div><div style="font-size:1.5rem;font-weight:900;color:#fca5a5">${items.filter(i=>i.val==='no').length}</div><div>Incumplimientos</div></div>
+        <div><div style="font-size:1.5rem;font-weight:900;color:#fde68a">${items.filter(i=>i.val==='parcial').length}</div><div>Cumpl. parciales</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-grid" style="display:grid;grid-template-columns:1fr 310px;gap:16px;margin-bottom:18px;align-items:start">
+    <div>
+      <div style="font-size:.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">📊 SCORES POR ÁREA · ${AREAS.length} áreas evaluadas</div>
+      <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin-bottom:0">${scorecards}</div>
+    </div>
+    <div class="card no-break" style="padding:14px;margin-bottom:0">
+      <div class="sec-h" style="margin-bottom:8px;font-size:.82rem">📡 Radar de Exposición</div>
+      <div class="chart-wrap" style="max-width:260px"><canvas id="radarC"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-h">⚡ Plan de Acción Priorizado
+      <span style="margin-left:auto;font-size:.72rem;font-weight:700;background:#fee2e2;color:#991b1b;padding:2px 10px;border-radius:10px">${items.length} hallazgo${items.length!==1?'s':''}</span>
+    </div>
+    <div class="ibox">ℹ️ Ordenado por criticidad ponderada.&nbsp;
+      <span class="pri-b pA" style="display:inline-flex;width:auto;border-radius:4px;padding:1px 6px">A</span> Alta (top 25%)&nbsp;
+      <span class="pri-b pM" style="display:inline-flex;width:auto;border-radius:4px;padding:1px 6px">M</span> Media&nbsp;
+      <span class="pri-b pB" style="display:inline-flex;width:auto;border-radius:4px;padding:1px 6px">B</span> Normal
+    </div>
+    ${hallazgosHtml}
+  </div>
+
+  <div class="abar no-print" style="justify-content:center;gap:12px">
+    <button class="btn btn-sc" onclick="goTo('area-${AREAS[AREAS.length-1].id}')">← Revisar Respuestas</button>
+    <button class="btn btn-ok" onclick="guardarYGenerar()">💾 Guardar en Expediente &amp; Ver Informe</button>
+  </div>`;
+}
+
+function guardarYGenerar(){
+  const fileNames={};Object.entries(S.files).forEach(([k,arr])=>{fileNames[k]=arr.map(f=>f.name);});
+  const{clienteId,evalId}=dbUpsertCliente(S.empresa,{resp:S.resp,obs:S.obs,fileNames});
+  S.clienteId=clienteId;S.evalId=evalId;goTo('informe');
+}
+function drawRadar(){
+  if(chartInst){chartInst.destroy();chartInst=null;}
+  const canvas=document.getElementById('radarC');if(!canvas)return;
+  const data=AREAS.map(a=>{const sc=scoreArea(a.id);return sc!==null?sc:0;});
+  chartInst=new Chart(canvas,{type:'radar',data:{labels:AREAS.map(a=>a.nombre.replace('Área ','')),
+    datasets:[{label:'Cumplimiento (%)',data,borderColor:'#1b3a5c',backgroundColor:'rgba(27,58,92,.12)',
+      pointBackgroundColor:AREAS.map(a=>a.color),pointRadius:5,borderWidth:2}]},
+    options:{scales:{r:{min:0,max:100,ticks:{stepSize:20,font:{size:9}},pointLabels:{font:{size:10,weight:'bold'}}}},
+      plugins:{legend:{display:false}},maintainAspectRatio:true}});
+}
+
+function htmlSeguimiento(){
+  const cl=dbGetCliente(S.segClienteId);if(!cl)return'<div class="empty"><div class="empty-t">Cliente no encontrado</div></div>';
+  const ev=cl.evaluaciones.find(e=>e.id===S.segEvalRef)||cl.evaluaciones[cl.evaluaciones.length-1];
+  if(!ev)return'<div class="empty"><div class="empty-t">No hay evaluación de referencia</div></div>';
+  const items=buildChecklist(ev.resp);
+  if(items.length===0)return`<div class="card"><div class="card-hd"><span class="achip" style="background:var(--ok)">📅 SEGUIMIENTO</span><span class="at">${esc(cl.empresa.nombre)}</span></div>
+    <div style="text-align:center;padding:32px"><div style="font-size:2rem;margin-bottom:8px">🎉</div>
+    <div style="font-weight:800;color:var(--ok);margin-bottom:6px">No hay hallazgos pendientes</div>
+    <div style="font-size:.85rem;color:var(--muted)">La evaluación de referencia (${ev.fecha}) no presenta incumplimientos.</div>
+    <div style="margin-top:16px"><button class="btn btn-sc" onclick="verCliente('${cl.id}')">← Regresar al Expediente</button></div></div></div>`;
+  const prevSegs=cl.seguimientos.filter(s=>s.evalRef===ev.id).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+  const itemsHtml=items.map((it,idx)=>{
+    const pri=idx<Math.ceil(items.length*.25)?'A':idx<Math.ceil(items.length*.65)?'M':'B';
+    const cur=S.segItems[it.key]||{status:'pendiente',obs:''};
+    const prevHist=prevSegs.map(s=>s.items[it.key]).filter(Boolean);
+    const prevLabel={resuelto:'✅ Resuelto',en_progreso:'🔄 En progreso',sin_avance:'→ Sin avance',empeoró:'⬇️ Empeoró',pendiente:'⏸ Pendiente'};
+    return`<div class="seg-item ${cur.status!=='pendiente'?cur.status:''}" id="si_${it.key}">
+      <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">
+        <div class="pri-b p${pri}" style="flex-shrink:0;margin-top:2px">${idx+1}</div>
+        <div class="seg-q">${it.t}</div></div>
+      <div class="seg-meta">${it.areaN} · Peso ${it.peso}% · Estado original: <strong>${it.val==='no'?'✗ No cumplía':'~ Cumplimiento parcial'}</strong>
+        ${prevHist.length?` · Ult. seguimiento: <em>${prevLabel[prevHist[0].status]||'—'}</em>`:''}</div>
+      <div class="seg-btns">
+        <button class="sbt resuelto ${cur.status==='resuelto'?'sel':''}" onclick="setSeg('${it.key}','resuelto')">✅ Resuelto</button>
+        <button class="sbt en_progreso ${cur.status==='en_progreso'?'sel':''}" onclick="setSeg('${it.key}','en_progreso')">🔄 En progreso</button>
+        <button class="sbt sin_avance ${cur.status==='sin_avance'?'sel':''}" onclick="setSeg('${it.key}','sin_avance')">→ Sin avance</button>
+        <button class="sbt empeoró ${cur.status==='empeoró'?'sel':''}" onclick="setSeg('${it.key}','empeoró')">⬇️ Empeoró</button>
+      </div>
+      <textarea class="obs" placeholder="Observaciones de este período..." data-segkey="${it.key}" onchange="setSegObs(this)">${esc(cur.obs)}</textarea>
+    </div>`;
+  }).join('');
+  const lastSegScore=prevSegs.length?prevSegs[0].scores?.global:ev.scores?.global;
+  const newScore=calcScoresSeg(ev.id,S.segClienteId,S.segItems).global;const rv=riesgo(newScore);
+  return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <button class="btn btn-sc btn-sm" onclick="verCliente('${cl.id}')">← Expediente</button>
+    <div style="flex:1"><div style="font-size:1.1rem;font-weight:900;color:var(--pr)">📅 Seguimiento Mensual</div>
+    <div style="font-size:.8rem;color:var(--muted)">${esc(cl.empresa.nombre)} · Evaluación ref.: ${ev.fecha}</div></div></div>
+  <div class="card"><div class="card-hd"><span class="achip" style="background:var(--pr)">DATOS DEL SEGUIMIENTO</span></div>
+    <div class="fg2">
+      <div class="fg"><label class="fl">Fecha del Seguimiento <span class="req">*</span></label><input class="fi" type="date" id="segFecha" value="${S.segFecha}" onchange="S.segFecha=this.value"></div>
+      <div class="fg"><label class="fl">Evaluador / Responsable <span class="req">*</span></label><input class="fi" id="segEval" value="${esc(S.segEval)}" placeholder="Nombre del evaluador" onchange="S.segEval=this.value"></div>
+    </div></div>
+  <div class="card" style="background:#f0f9ff;border-color:#bae6fd">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div><div style="font-size:.78rem;color:var(--muted);margin-bottom:2px">Score estimado con avances actuales</div>
+        <div style="font-size:2rem;font-weight:900;color:${rv.color}">${fmt(newScore)}</div>
+        <span class="srisk ${rv.cls}">${rv.lbl}</span></div>
+      <div style="font-size:.82rem;color:var(--muted)">${lastSegScore!=null?`Score anterior: <strong>${fmt(lastSegScore)}</strong> · Cambio: <strong style="color:${newScore>=lastSegScore?'var(--ok)':'var(--err)'}">${newScore>=lastSegScore?'+':''}${(newScore-lastSegScore).toFixed(1)}%</strong>`:'Primera medición de seguimiento'}</div>
+    </div></div>
+  <div class="card"><div class="sec-h">📋 ${items.length} Hallazgo${items.length!==1?'s':''} Pendiente${items.length!==1?'s':''}</div>
+    <div class="ibox">ℹ️ Indique el estado actual de cada hallazgo. El score se recalcula automáticamente.</div>
+    ${itemsHtml}</div>
+  <div class="abar" style="justify-content:center;gap:12px">
+    <button class="btn btn-sc" onclick="verCliente('${cl.id}')">Cancelar</button>
+    <button class="btn btn-ok" onclick="guardarSeguimiento()">💾 Guardar Seguimiento</button></div>`;
+}
+function setSeg(key,status){
+  if(!S.segItems[key])S.segItems[key]={status:'pendiente',obs:''};
+  S.segItems[key].status=status;
+  const si=document.getElementById('si_'+key);
+  if(si){si.className='seg-item '+status;si.querySelectorAll('.sbt').forEach(b=>{b.classList.remove('sel');if(b.classList.contains(status))b.classList.add('sel');});}
+}
+function setSegObs(el){const k=el.dataset.segkey;if(!S.segItems[k])S.segItems[k]={status:'pendiente',obs:''};S.segItems[k].obs=el.value;}
+function guardarSeguimiento(){
+  const fecha=document.getElementById('segFecha')?.value||S.segFecha;
+  const eval_=document.getElementById('segEval')?.value||S.segEval;
+  if(!fecha||!eval_){alert('Complete la fecha y el evaluador del seguimiento.');return;}
+  S.segFecha=fecha;S.segEval=eval_;
+  dbAddSeguimiento(S.segClienteId,{evalRef:S.segEvalRef,fecha,evaluador:eval_,items:S.segItems});
+  alert('✅ Seguimiento guardado exitosamente.');
+  S.clienteId=S.segClienteId;S.paso='cliente';render();setTimeout(()=>drawTrend(),150);
+}
+
+function htmlInforme(){
+  const global=scoreGlobal(),rv=riesgo(global);const items=buildChecklist(S.resp);
+  const fecha=new Date().toLocaleDateString('es-CR',{year:'numeric',month:'long',day:'numeric'});
+  const{r:totalR,t:totalT}=totalResp();
+
+  // ── COVER PAGE ──────────────────────────────────────────────────
+  const cover=`<div class="card pbk no-break" style="border:none;background:linear-gradient(155deg,#1b3a5c 60%,#0f2641);color:#fff;padding:0;overflow:hidden;min-height:90vh;display:flex;flex-direction:column">
+    <div style="background:#c9a84c;height:6px"></div>
+    <div style="padding:52px 48px;flex:1;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:44px">
+        <div style="width:58px;height:58px;background:#c9a84c;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0">⚖️</div>
+        <div>
+          <div style="font-size:1.35rem;font-weight:900;letter-spacing:-.3px">Informe de Due Diligence Empresarial</div>
+          <div style="font-size:.82rem;opacity:.7;letter-spacing:.4px;text-transform:uppercase">Análisis Integral de Riesgo · Costa Rica · v14</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.2);padding-top:32px;margin-bottom:32px">
+        <div style="font-size:.7rem;opacity:.55;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">Empresa Evaluada</div>
+        <div style="font-size:2rem;font-weight:900;letter-spacing:-.5px;margin-bottom:6px">${esc(S.empresa.nombre||'—')}</div>
+        <div style="font-size:.88rem;opacity:.75">Cédula: ${esc(S.empresa.cedula||'—')} &nbsp;·&nbsp; ${esc(S.empresa.actividad||'—')}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:36px">
+        <div><div style="font-size:.65rem;opacity:.5;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Evaluador</div>
+          <div style="font-size:.92rem;font-weight:700">${esc(S.empresa.evaluador||'—')}</div></div>
+        <div><div style="font-size:.65rem;opacity:.5;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Fecha de Evaluación</div>
+          <div style="font-size:.92rem;font-weight:700">${S.empresa.fecha||'—'}</div></div>
+        <div><div style="font-size:.65rem;opacity:.5;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Fecha del Informe</div>
+          <div style="font-size:.92rem;font-weight:700">${fecha}</div></div>
+        <div><div style="font-size:.65rem;opacity:.5;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Sectores</div>
+          <div style="font-size:.92rem;font-weight:700">${esc(S.empresa.sector||'—')}</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:.7rem;opacity:.6;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Puntuación Global Ponderada</div>
+          <div style="font-size:3.4rem;font-weight:900;line-height:1;letter-spacing:-1px">${fmt(global)}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="padding:8px 22px;border-radius:20px;font-size:1rem;font-weight:800;background:${rv.bg};color:${rv.color};margin-bottom:10px">${rv.lbl}</div>
+          <div style="font-size:.76rem;opacity:.65">${totalR}/${totalT} factores evaluados · ${items.length} hallazgos</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(201,168,76,.15);padding:14px 48px;display:flex;justify-content:space-between;font-size:.72rem;opacity:.55">
+      <span>Briffkase S.A. · MAF Lic. Javier Zúñiga Cambronero</span>
+      <span>CONFIDENCIAL — Uso restringido al destinatario</span>
+    </div>
+  </div>`;
+
+  // ── RESUMEN EJECUTIVO (page 2) ───────────────────────────────────
+  const tblRows=AREAS.map(a=>{const sc=scoreArea(a.id),rv2=riesgo(sc);
+    const noR=a.preguntas.filter((_,i)=>S.resp[kk(a.id,i)]==='no').length;
+    const parR=a.preguntas.filter((_,i)=>S.resp[kk(a.id,i)]==='parcial').length;
+    const{r:nr,t}=pctRespArea(a.id);
+    return`<tr><td><strong>${a.ico} ${a.nombre}</strong><br><span style="font-size:.72rem;color:var(--muted)">${a.desc.substring(0,55)}…</span></td>
+      <td style="text-align:center;font-weight:700">${(a.peso*100).toFixed(0)}%</td>
+      <td style="text-align:center">${nr}/${t}</td>
+      <td style="text-align:center;font-weight:900;font-size:1.05rem;color:${rv2.color}">${fmt(sc)}</td>
+      <td style="text-align:center"><span class="srisk ${rv2.cls}" style="font-size:.7rem">${rv2.lbl}</span></td>
+      <td style="text-align:center;font-size:.78rem">${noR>0?`<span style="color:var(--err);font-weight:700">${noR} ✗</span>`:''} ${parR>0?`<span style="color:var(--warn);font-weight:700">${parR} ~</span>`:''}${noR===0&&parR===0?'<span style="color:var(--ok)">✓</span>':''}</td></tr>`;
+  }).join('');
+
+  const scorecardsSmall=AREAS.map(a=>{
+    const sc=scoreArea(a.id),rv2=riesgo(sc);const isNA=sc===null;
+    return`<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;border-top:3px solid ${a.color}">
+      <div style="font-size:.65rem;font-weight:800;color:${a.color};text-transform:uppercase;margin-bottom:4px">${a.ico} ${a.nombre.replace('Área ','')}</div>
+      <div style="font-size:1.4rem;font-weight:900;color:${isNA?'#94a3b8':rv2.color}">${isNA?'N/A':fmt(sc)}</div>
+      <div style="font-size:.6rem;font-weight:700;color:${isNA?'#94a3b8':rv2.color}">${isNA?'Sin datos':rv2.lbl}</div>
+      <div style="background:#e2e8f0;height:3px;margin-top:6px;border-radius:2px"><div style="background:${a.color};height:3px;border-radius:2px;width:${sc||0}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const resumen=`<div class="card pbk no-break">
+    <div class="pdf-area-hdr" style="background:#1b3a5c;color:#fff;padding:8px 14px;border-radius:6px;font-size:.85rem;font-weight:800;margin-bottom:14px">
+      📊 RESUMEN EJECUTIVO · Análisis por Área
+    </div>
+    <div style="background:linear-gradient(135deg,#1b3a5c,#254d7a);color:#fff;border-radius:8px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+      <div>
+        <div style="font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">Puntuación Global Ponderada</div>
+        <div style="font-size:2.2rem;font-weight:900;line-height:1">${fmt(global)}</div>
+        <div style="margin-top:5px"><span style="padding:3px 12px;border-radius:14px;font-weight:800;font-size:.8rem;background:${rv.bg};color:${rv.color}">${rv.lbl}</span></div>
+      </div>
+      <div style="font-size:.78rem;opacity:.8;text-align:right">
+        <div>${totalR}/${totalT} factores evaluados</div>
+        <div>${items.filter(i=>i.val==='no').length} incumplimientos · ${items.filter(i=>i.val==='parcial').length} parciales</div>
+        <div>${AREAS.length} áreas · versión 14</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">${scorecardsSmall}</div>
+    <table class="tbl no-break">
+      <thead><tr><th style="width:30%">Área</th><th style="text-align:center;width:8%">Peso</th><th style="text-align:center;width:10%">Preguntas</th><th style="text-align:center;width:10%">Score</th><th style="text-align:center;width:12%">Riesgo</th><th style="text-align:center;width:12%">Hallazgos</th></tr></thead>
+      <tbody>${tblRows}</tbody>
+      <tfoot><tr style="font-weight:800;background:#1b3a5c;color:#fff"><td colspan="3">PUNTUACIÓN GLOBAL PONDERADA</td>
+        <td style="text-align:center;font-size:1rem">${fmt(global)}</td>
+        <td style="text-align:center">${rv.lbl}</td>
+        <td style="text-align:center">${items.length} hallazgos</td></tr></tfoot>
+    </table>
+  </div>`;
+
+  // ── PER-AREA DETAIL ──────────────────────────────────────────────
+  let detalle='';
+  AREAS.forEach(area=>{const sc=scoreArea(area.id),rv2=riesgo(sc);
+    detalle+=`<div class="card pbk">
+      <div style="background:${area.color};color:#fff;padding:10px 16px;border-radius:8px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div style="display:flex;align-items:center;gap:9px">
+          <span style="font-size:1.3rem">${area.ico}</span>
+          <div>
+            <div style="font-size:.95rem;font-weight:900">${area.nombre}</div>
+            <div style="font-size:.68rem;opacity:.8">${area.desc}</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:1.6rem;font-weight:900;line-height:1">${fmt(sc)}</div>
+          <span style="font-size:.7rem;font-weight:800;padding:2px 9px;border-radius:8px;background:${rv2.bg};color:${rv2.color}">${rv2.lbl}</span>
+          <div style="font-size:.62rem;opacity:.7;margin-top:2px">Pond. ${(area.peso*100).toFixed(0)}%</div>
+        </div>
+      </div>
+      <table class="tbl">
+        <thead><tr>
+          <th style="width:4%">#</th>
+          <th style="width:44%">Aspecto Evaluado</th>
+          <th style="width:10%;text-align:center">Resultado</th>
+          <th style="width:24%">Observaciones</th>
+          <th style="width:18%">Evidencias</th>
+        </tr></thead>
+        <tbody>
+        ${area.preguntas.map((p,i)=>{const key=kk(area.id,i),v=S.resp[key],ob=S.obs[key]||'—',fa=S.files[key]||[];
+          const badge=v==='si'?'<span class="srisk b-ok" style="font-size:.62rem">✓ Sí</span>':v==='parcial'?'<span class="srisk b-mod" style="font-size:.62rem">~ Parcial</span>':v==='no'?'<span class="srisk b-alt" style="font-size:.62rem">✗ No</span>':v==='na'?'<span class="srisk" style="background:#f1f5f9;color:#64748b;font-size:.62rem">N/A</span>':'<span class="srisk" style="background:#f1f5f9;color:#64748b;font-size:.62rem">—</span>';
+          return`<tr class="no-break"><td style="font-size:.68rem;font-weight:800;color:${area.color};text-align:center">${i+1}</td>
+            <td style="font-size:.74rem;line-height:1.35">${p.t}${p.ref?`<br><span style="font-size:.62rem;color:#94a3b8;font-style:italic">📋 ${p.ref}</span>`:''}</td>
+            <td style="text-align:center">${badge}</td>
+            <td style="font-size:.7rem;color:var(--muted);line-height:1.3">${esc(ob)}</td>
+            <td style="font-size:.66rem">${fa.length?fa.map(f=>`📎 ${esc(f.name)}`).join('<br>'):'—'}</td></tr>`;
+        }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  });
+
+  // ── PLAN DE ACCIÓN ───────────────────────────────────────────────
+  let planHtml='';
+  if(items.length===0){
+    planHtml='<div style="text-align:center;padding:24px;color:var(--ok);font-weight:800;font-size:1.05rem">🎉 No se detectaron incumplimientos. Cumplimiento satisfactorio.</div>';
+  } else {
+    items.forEach((it,idx)=>{
+      const pct=idx/items.length;const pri=pct<.25?'A':pct<.65?'M':'B';
+      const priL=pri==='A'?'Alta':pri==='M'?'Media':'Normal';
+      const priC=pri==='A'?'var(--err)':pri==='M'?'var(--warn)':'#3b82f6';
+      const st=it.val==='no'?'<span class="cl-st b-alt">✗ No cumple</span>':'<span class="cl-st b-mod">~ Parcial</span>';
+      planHtml+=`<div class="cli no-break" style="border-left:3px solid ${priC}">
+        <div class="pri-b p${pri}" style="background:${priC};flex-shrink:0">${idx+1}</div>
+        <div class="cli-body"><div class="cli-q">${it.t}</div>
+          <div class="cli-a">${it.areaN} · Peso ${it.peso}% · Prioridad <strong>${priL}</strong></div>
+          ${S.obs[it.key]?`<div class="cli-obs">📝 ${esc(S.obs[it.key])}</div>`:''}
+          ${(S.files[it.key]||[]).length?`<div class="cli-obs">📎 ${(S.files[it.key]||[]).map(f=>f.name).join(', ')}</div>`:''}
+        </div>${st}</div>`;
+    });
+  }
+
+  // ── SIGNATURES ──────────────────────────────────────────────────
+  const signs=`<div class="card no-break">
+    <div class="sec-h">✍️ 4. Declaración y Firmas</div>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:22px;line-height:1.55">El presente informe ha sido elaborado con base en la información proporcionada por la empresa evaluada y la documentación revisada a la fecha indicada. Las puntuaciones reflejan el estado de cumplimiento en el momento de la evaluación y no constituyen una auditoría legal, fiscal o financiera definitiva. Briffkase S.A. no asume responsabilidad por omisiones de información del evaluado.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px">
+      <div><div style="height:44px"></div><div style="border-top:1.5px solid #1a202c;padding-top:7px"><strong>${esc(S.empresa.evaluador||'________________________')}</strong><br><span style="font-size:.74rem;color:var(--muted)">Evaluador · Briffkase S.A.</span></div></div>
+      <div><div style="height:44px"></div><div style="border-top:1.5px solid #1a202c;padding-top:7px"><strong>________________________</strong><br><span style="font-size:.74rem;color:var(--muted)">Representante Legal · ${esc(S.empresa.nombre||'')}</span></div></div>
+    </div>
+    <p style="font-size:.66rem;color:#94a3b8;margin-top:20px;text-align:center">Generado el ${fecha} · Due Diligence Empresarial v14 · Costa Rica · Briffkase S.A.</p>
+  </div>`;
+
+  return`${cover}
+  ${resumen}
+  <div class="card pbk no-break" style="padding:8px 14px;background:#f0f4f8;border:none;box-shadow:none">
+    <div class="sec-h" style="margin:0">📋 2. Evaluación Detallada por Área</div>
+  </div>
+  ${detalle}
+  <div class="card pbk">
+    <div class="sec-h">⚡ 3. Plan de Acción Integral Priorizado
+      <span style="margin-left:auto;font-size:.72rem;background:#fee2e2;color:#991b1b;padding:2px 9px;border-radius:9px">${items.length} hallazgo${items.length!==1?'s':''}</span>
+    </div>
+    <div class="ibox">ℹ️ Ordenado por criticidad ponderada. <span class="pri-b pA" style="display:inline-flex;width:auto;border-radius:4px;padding:1px 6px">A</span> Alta &nbsp;<span class="pri-b pM" style="display:inline-flex;width:auto;border-radius:4px;padding:1px 6px">M</span> Media &nbsp;<span class="pri-b pB" style="display:inline-flex;width:auto;border-radius:4px;padding:1px 6px">B</span> Normal</div>
+    ${planHtml}
+  </div>
+  ${signs}
+  <div class="abar no-print" style="justify-content:center;gap:12px">
+    <button class="btn btn-sc" onclick="goTo('resultados')">← Resultados</button>
+    ${S.clienteId?`<button class="btn btn-sc" onclick="verCliente('${S.clienteId}')">📂 Ver Expediente</button>`:''}
+    <button class="btn btn-pr" onclick="nuevaEval()">🔄 Nueva Evaluación</button>
+    <button class="btn btn-pu" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+  </div>`;
+}
+
+
+// ═══════════════════════════════════════════════
+// MÓDULO GRUPOS EMPRESARIALES
+// ═══════════════════════════════════════════════
+function dbGetGrupo(id){return DB.grupos.find(g=>g.id===id);}
+function dbSaveGrupo(grupoData){
+  const existing=dbGetGrupo(grupoData.id);
+  if(existing){Object.assign(existing,grupoData);}
+  else{DB.grupos.push(grupoData);}
+  dbSave();
+}
+function getLatestEntry(cl){
+  const all=[...(cl.evaluaciones||[]).map(e=>({...e,tipo:'eval'})),...(cl.seguimientos||[]).map(s=>({...s,tipo:'seg'}))];
+  all.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+  return all[0]||null;
+}
+function getLatestScore(cl){
+  const e=getLatestEntry(cl);return e?.scores?.global??null;
+}
+function getLatestAreaScores(cl){
+  const e=getLatestEntry(cl);return e?.scores||null;
+}
+function scoreGrupo(grupoId){
+  const g=dbGetGrupo(grupoId);if(!g||!g.miembros||!g.miembros.length)return null;
+  let wsum=0,sum=0;
+  g.miembros.forEach(m=>{
+    const cl=dbGetCliente(m.clienteId);if(!cl)return;
+    const sc=getLatestScore(cl);if(sc===null)return;
+    sum+=sc*(m.peso/100);wsum+=m.peso/100;
+  });
+  return wsum>0?parseFloat((sum/wsum).toFixed(1)):null;
+}
+
+// ── State for groups ──
+S.grupoId=null;
+S.grupoForm={id:null,nombre:'',descripcion:'',miembros:[]};
+
+function verGrupo(id){S.grupoId=id;S.paso='grupo-detalle';render();window.scrollTo(0,0);}
+function eliminarGrupo(id,e){
+  e.stopPropagation();const g=dbGetGrupo(id);if(!g)return;
+  if(confirm('¿Eliminar el grupo "'+g.nombre+'"? Las empresas miembro NO se eliminan.')){
+    DB.grupos=DB.grupos.filter(x=>x.id!==id);dbSave();render();
+  }
+}
+function nuevoGrupo(){
+  S.grupoForm={id:null,nombre:'',descripcion:'',miembros:[]};
+  S.paso='grupo-form';render();window.scrollTo(0,0);
+}
+function editarGrupo(id){
+  const g=dbGetGrupo(id);if(!g)return;
+  S.grupoForm={id:g.id,nombre:g.nombre,descripcion:g.descripcion||'',miembros:JSON.parse(JSON.stringify(g.miembros||[]))};
+  S.paso='grupo-form';render();window.scrollTo(0,0);
+}
+function agregarMiembroGrupo(clienteId){
+  if(!clienteId)return;
+  if(S.grupoForm.miembros.find(m=>m.clienteId===clienteId)){alert('Esta empresa ya está en el grupo.');return;}
+  const n=S.grupoForm.miembros.length;
+  const pesoPorDefecto=n===0?100:Math.round(100/(n+1));
+  S.grupoForm.miembros.push({clienteId,peso:pesoPorDefecto});
+  redistribuirPesos();
+  render();
+}
+function redistribuirPesos(){
+  const n=S.grupoForm.miembros.length;if(!n)return;
+  const base=Math.floor(100/n);const rem=100-base*n;
+  S.grupoForm.miembros.forEach((m,i)=>{m.peso=base+(i<rem?1:0);});
+}
+function quitarMiembroGrupo(clienteId){
+  S.grupoForm.miembros=S.grupoForm.miembros.filter(m=>m.clienteId!==clienteId);
+  if(S.grupoForm.miembros.length)redistribuirPesos();
+  render();
+}
+function setPesoMiembro(clienteId,val){
+  const m=S.grupoForm.miembros.find(x=>x.clienteId===clienteId);
+  if(m)m.peso=Math.max(0,Math.min(100,parseInt(val)||0));
+}
+function guardarGrupo(){
+  const nombre=document.getElementById('gNombre')?.value.trim()||S.grupoForm.nombre;
+  const desc=document.getElementById('gDesc')?.value.trim()||S.grupoForm.descripcion;
+  // Capture peso inputs
+  S.grupoForm.miembros.forEach(m=>{
+    const inp=document.getElementById('peso_'+m.clienteId);
+    if(inp)m.peso=Math.max(0,Math.min(100,parseInt(inp.value)||0));
+  });
+  if(!nombre){alert('Ingrese el nombre del grupo.');return;}
+  if(!S.grupoForm.miembros.length){alert('Agregue al menos una empresa al grupo.');return;}
+  const totalPeso=S.grupoForm.miembros.reduce((s,m)=>s+m.peso,0);
+  if(totalPeso===0){alert('Los pesos no pueden sumar 0.');return;}
+  // Normalize to 100
+  const factor=100/totalPeso;
+  const miembrosNorm=S.grupoForm.miembros.map(m=>({...m,peso:parseFloat((m.peso*factor).toFixed(2))}));
+  const grupoData={id:S.grupoForm.id||uid(),nombre,descripcion:desc,miembros:miembrosNorm,fechaActualizacion:new Date().toISOString().split('T')[0]};
+  dbSaveGrupo(grupoData);
+  S.grupoId=grupoData.id;S.paso='grupo-detalle';render();window.scrollTo(0,0);
+}
+
+function htmlGrupos(){
+  const grupos=DB.grupos||[];
+  const header=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+    <div><div style="font-size:1.3rem;font-weight:900;color:var(--pr)">🏢 Grupos Empresariales</div>
+    <div style="font-size:.85rem;color:var(--muted)">${grupos.length} grupo${grupos.length!==1?'s':''} configurado${grupos.length!==1?'s':''}</div></div>
+    <button class="btn btn-pr" onclick="nuevoGrupo()">➕ Nuevo Grupo</button></div>`;
+  if(!grupos.length)return header+`<div class="card" style="text-align:center;padding:44px 20px">
+    <div style="font-size:3rem;margin-bottom:12px">🏢</div>
+    <div style="font-size:1.05rem;font-weight:800;color:var(--pr);margin-bottom:6px">Sin grupos creados</div>
+    <div style="font-size:.88rem;color:var(--muted);margin-bottom:20px">Agrupe empresas relacionadas para analizar el riesgo consolidado del conjunto.</div>
+    <button class="btn btn-pr" onclick="nuevoGrupo()">➕ Crear Primer Grupo</button></div>`;
+  const cards=grupos.map(g=>{
+    const sc=scoreGrupo(g.id),rv=riesgo(sc);
+    const activos=g.miembros.filter(m=>dbGetCliente(m.clienteId)).length;
+    return`<div class="grp-card" onclick="verGrupo('${g.id}')">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="grp-avatar">🏢</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:1rem;font-weight:900;color:var(--pr)">${esc(g.nombre)}</div>
+          ${g.descripcion?`<div style="font-size:.78rem;color:var(--muted)">${esc(g.descripcion)}</div>`:''}
+          <div style="font-size:.75rem;color:var(--muted);margin-top:2px">${activos} empresa${activos!==1?'s':''} · Actualizado: ${g.fechaActualizacion||'—'}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:1.6rem;font-weight:900;color:${rv.color}">${fmt(sc)}</div>
+          <span class="srisk ${rv.cls}">${rv.lbl}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-left:8px">
+          <button class="btn btn-sc btn-xs" onclick="event.stopPropagation();editarGrupo('${g.id}')">✏️ Editar</button>
+          <button class="btn btn-xs" style="background:#fee2e2;color:#991b1b;border:none" onclick="eliminarGrupo('${g.id}',event)">🗑️</button>
+        </div>
+      </div></div>`;
+  }).join('');
+  return header+cards;
+}
+
+function htmlGrupoForm(){
+  const f=S.grupoForm;
+  const disponibles=DB.clientes.filter(cl=>!f.miembros.find(m=>m.clienteId===cl.id));
+  const totalPeso=f.miembros.reduce((s,m)=>s+m.peso,0);
+  const miembrosHtml=f.miembros.length===0?`<div style="color:var(--muted);font-size:.85rem;padding:10px 0">Sin empresas agregadas aún.</div>`:
+    f.miembros.map(m=>{
+      const cl=dbGetCliente(m.clienteId);if(!cl)return'';
+      const sc=getLatestScore(cl),rv=riesgo(sc);
+      return`<div class="member-entry">
+        <div style="width:34px;height:34px;border-radius:7px;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0">${cl.empresa.nombre.charAt(0).toUpperCase()}</div>
+        <div style="flex:1;min-width:0"><div class="member-entry-name">${esc(cl.empresa.nombre)}</div>
+          <div class="member-entry-sub">${esc(cl.empresa.cedula)} · Score actual: <span style="color:${rv.color};font-weight:800">${fmt(sc)}</span></div></div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          <label style="font-size:.75rem;color:var(--muted)">Peso %</label>
+          <input type="number" id="peso_${m.clienteId}" value="${m.peso.toFixed(0)}" min="0" max="100" style="width:60px;padding:4px 8px;border:1.5px solid var(--bdr);border-radius:6px;font-size:.82rem;font-family:inherit" onchange="setPesoMiembro('${m.clienteId}',this.value)">
+        </div>
+        <button class="btn btn-xs" style="background:#fee2e2;color:#991b1b;border:none;flex-shrink:0" onclick="quitarMiembroGrupo('${m.clienteId}')">✕</button>
+      </div>`;
+    }).join('');
+  const selectorHtml=disponibles.length?`<div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
+    <select class="fi" id="selMiembro" style="flex:1;min-width:180px">
+      <option value="">— Seleccione empresa —</option>
+      ${disponibles.map(cl=>`<option value="${cl.id}">${esc(cl.empresa.nombre)} (${esc(cl.empresa.cedula)})</option>`).join('')}
+    </select>
+    <button class="btn btn-ok btn-sm" onclick="agregarMiembroGrupo(document.getElementById('selMiembro').value)">➕ Agregar</button>
+  </div>`:'<div style="font-size:.8rem;color:var(--muted);margin-top:8px">Todas las empresas ya están en el grupo.</div>';
+  return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-sc btn-sm" onclick="goTo('grupos')">← Grupos</button>
+    <div style="font-size:1.2rem;font-weight:900;color:var(--pr)">${f.id?'✏️ Editar Grupo':'➕ Nuevo Grupo'}</div></div>
+  <div class="card"><div class="card-hd"><span class="achip" style="background:var(--pr)">IDENTIFICACIÓN</span><span class="at">Datos del Grupo</span></div>
+    <div class="fg2">
+      <div class="fg"><label class="fl">Nombre del Grupo <span class="req">*</span></label><input class="fi" id="gNombre" value="${esc(f.nombre)}" placeholder="Grupo XYZ / Holding ABC"></div>
+      <div class="fg"><label class="fl">Descripción</label><input class="fi" id="gDesc" value="${esc(f.descripcion)}" placeholder="Descripción opcional del grupo"></div>
+    </div></div>
+  <div class="card"><div class="card-hd"><span class="achip" style="background:#059669">EMPRESAS</span><span class="at">Miembros del Grupo</span>
+    <span class="aw">Suma pesos: <span style="color:${Math.abs(totalPeso-100)>0.5?'var(--err)':'var(--ok)'};font-weight:900">${totalPeso.toFixed(0)}%</span></span></div>
+    <div class="ibox">ℹ️ Los pesos determinan la contribución de cada empresa al score consolidado. Se normalizan automáticamente al guardar.</div>
+    ${miembrosHtml}${selectorHtml}
+    ${DB.clientes.length===0?'<div style="font-size:.82rem;color:var(--muted);margin-top:10px">⚠️ No hay empresas en el sistema. Realice primero una evaluación.</div>':''}
+  </div>
+  <div class="abar" style="justify-content:center;gap:12px">
+    <button class="btn btn-sc" onclick="goTo('grupos')">Cancelar</button>
+    <button class="btn btn-ok" onclick="guardarGrupo()">💾 Guardar Grupo</button></div>`;
+}
+
+function htmlGrupoDetalle(){
+  const g=dbGetGrupo(S.grupoId);
+  if(!g)return`<div class="empty"><div class="empty-t">Grupo no encontrado</div><button class="btn btn-sc btn-sm" onclick="goTo('grupos')">← Volver</button></div>`;
+  const scGlobal=scoreGrupo(S.grupoId),rv=riesgo(scGlobal);
+  const miembrosData=g.miembros.map(m=>{
+    const cl=dbGetCliente(m.clienteId);
+    const last=cl?getLatestEntry(cl):null;
+    const sc=last?.scores?.global??null;
+    const areaScores=last?.scores||{};
+    return{m,cl,sc,areaScores,rv:riesgo(sc),peso:m.peso};
+  }).filter(x=>x.cl);
+
+  // Contribution analysis
+  const totalPesoActivo=miembrosData.reduce((s,d)=>s+d.peso,0)||100;
+
+  const memberRows=miembrosData.map(d=>{
+    const{cl,sc,rv:rvM,peso}=d;
+    const pesoPct=(peso/totalPesoActivo*100).toFixed(1);
+    const last=getLatestEntry(cl);
+    return`<div class="grp-member-row">
+      <div style="width:34px;height:34px;border-radius:7px;background:${rvM.color}22;border:1.5px solid ${rvM.color};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex-shrink:0;color:${rvM.color}">${cl.empresa.nombre.charAt(0).toUpperCase()}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:.88rem;font-weight:800;cursor:pointer;color:var(--pr)" onclick="verCliente('${cl.id}')">${esc(cl.empresa.nombre)}</div>
+        <div style="font-size:.72rem;color:var(--muted)">${esc(cl.empresa.cedula)} · ${last?last.fecha:'Sin evaluación'}</div>
+      </div>
+      <div class="member-peso">${pesoPct}%</div>
+      <div class="comp-bar"><div class="comp-bar-fill" style="width:${sc||0}%;background:${rvM.color}"></div></div>
+      <div style="min-width:64px;text-align:right;font-size:1.05rem;font-weight:900;color:${rvM.color}">${fmt(sc)}</div>
+      <span class="srisk ${rvM.cls}" style="min-width:100px;text-align:center">${rvM.lbl}</span>
+      <div style="display:flex;gap:5px;flex-shrink:0">
+        <button class="btn btn-sc btn-xs" onclick="verCliente('${cl.id}')">📋</button>
+        <button class="btn btn-ok btn-xs" onclick="iniciarSeguimiento('${cl.id}')">📅</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Area comparison table
+  const areaTable=AREAS.map(a=>{
+    const cells=miembrosData.map(d=>{
+      const sc=d.areaScores[a.id];const rv2=riesgo(sc);
+      return`<td style="text-align:center;font-weight:800;color:${rv2.color};font-size:.85rem">${fmt(sc)}</td>`;
+    }).join('');
+    // Weighted area score
+    let wsum=0,sum=0;
+    miembrosData.forEach(d=>{const sc=d.areaScores[a.id];if(sc!==null&&sc!==undefined){sum+=sc*(d.peso/totalPesoActivo);wsum+=d.peso/totalPesoActivo;}});
+    const wsc=wsum>0?parseFloat((sum/wsum).toFixed(1)):null;const rv2=riesgo(wsc);
+    return`<tr><td><strong>${a.ico} ${a.nombre}</strong><br><span style="font-size:.68rem;color:var(--muted)">Pond. ${(a.peso*100).toFixed(0)}%</span></td>
+      ${cells}
+      <td style="text-align:center;font-weight:900;font-size:.92rem;background:#f0f4f8;color:${rv2.color}">${fmt(wsc)}</td></tr>`;
+  }).join('');
+
+  const headerCols=miembrosData.map(d=>`<th style="text-align:center;font-size:.75rem;max-width:90px">${esc(d.cl.empresa.nombre.length>18?d.cl.empresa.nombre.substr(0,16)+'…':d.cl.empresa.nombre)}<br><span style="font-weight:400;opacity:.7">${d.peso.toFixed(1)}%</span></th>`).join('');
+
+  // Risk distribution
+  const distBajo=miembrosData.filter(d=>d.sc>=80).length;
+  const distMod=miembrosData.filter(d=>d.sc>=60&&d.sc<80).length;
+  const distSig=miembrosData.filter(d=>d.sc>=40&&d.sc<60).length;
+  const distAlto=miembrosData.filter(d=>d.sc!==null&&d.sc<40).length;
+  const distNA=miembrosData.filter(d=>d.sc===null).length;
+
+  return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-sc btn-sm" onclick="goTo('grupos')">← Grupos</button>
+    <div style="flex:1"><div style="font-size:1.2rem;font-weight:900;color:var(--pr)">🏢 ${esc(g.nombre)}</div>
+    ${g.descripcion?`<div style="font-size:.8rem;color:var(--muted)">${esc(g.descripcion)}</div>`:''}
+    </div>
+    <button class="btn btn-sc btn-sm" onclick="editarGrupo('${g.id}')">✏️ Editar Grupo</button>
+  </div>
+
+  <div class="overall">
+    <div style="font-size:.82rem;opacity:.8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">Score Consolidado Ponderado del Grupo</div>
+    <div class="ov">${fmt(scGlobal)}</div>
+    <div class="or" style="background:${rv.bg};color:${rv.color}">Nivel de Exposición Grupal: ${rv.lbl}</div>
+    <div style="font-size:.82rem;opacity:.75;margin-top:6px">${miembrosData.length} empresa${miembrosData.length!==1?'s':''} evaluadas · Actualizado: ${g.fechaActualizacion||'—'}</div>
+  </div>
+
+  <div class="sg" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:18px">
+    ${[{n:'Bajo / Satisf.',v:distBajo,c:'#16a34a',b:'#dcfce7'},{n:'Moderado',v:distMod,c:'#d97706',b:'#fef9c3'},{n:'Significativo',v:distSig,c:'#ea580c',b:'#ffedd5'},{n:'Alto / Crítico',v:distAlto,c:'#dc2626',b:'#fee2e2'},{n:'Sin datos',v:distNA,c:'#94a3b8',b:'#f1f5f9'}]
+    .map(x=>`<div class="scard" style="border-top:4px solid ${x.c}"><div style="font-size:2rem;font-weight:900;color:${x.c}">${x.v}</div><div style="font-size:.72rem;font-weight:800;color:${x.c}">${x.n}</div></div>`).join('')}
+  </div>
+
+  <div class="card"><div class="sec-h">📊 Comparativa por Empresa</div>
+    <div style="border:1px solid var(--bdr);border-radius:8px;overflow:hidden">${memberRows}</div>
+  </div>
+
+  ${miembrosData.length>=2?`<div class="card"><div class="sec-h">📋 Análisis Comparativo por Área</div>
+    <div style="overflow-x:auto">
+    <table class="tbl"><thead><tr><th>Área</th>${headerCols}<th style="text-align:center;background:var(--prd)">Consolidado</th></tr></thead>
+    <tbody>${areaTable}</tbody>
+    <tfoot><tr style="background:var(--pr);color:#fff;font-weight:800"><td>GLOBAL PONDERADO</td>
+      ${miembrosData.map(d=>`<td style="text-align:center;font-size:.9rem">${fmt(d.sc)}</td>`).join('')}
+      <td style="text-align:center;font-size:1rem;background:var(--prd)">${fmt(scGlobal)}</td>
+    </tr></tfoot></table></div>
+  </div>`:''} 
+
+  <div class="card"><div class="sec-h">⚡ Empresas con Mayor Exposición</div>
+    ${miembrosData.filter(d=>d.sc!==null&&d.sc<60).length===0?
+      '<p style="color:var(--ok);font-weight:700;padding:8px 0">✅ Ninguna empresa presenta nivel de riesgo Moderado-Alto en este momento.</p>':
+      miembrosData.filter(d=>d.sc!==null&&d.sc<60).sort((a,b)=>a.sc-b.sc).map(d=>`
+      <div style="display:flex;align-items:center;gap:12px;padding:11px 14px;background:${d.rv.bg};border:1px solid ${d.rv.color}33;border-radius:8px;margin-bottom:8px">
+        <div style="flex:1"><div style="font-weight:800;font-size:.9rem;color:${d.rv.color}">${esc(d.cl.empresa.nombre)}</div>
+          <div style="font-size:.75rem;color:var(--muted)">${esc(d.cl.empresa.cedula)} · Peso en grupo: ${(d.peso/totalPesoActivo*100).toFixed(1)}%</div></div>
+        <div style="font-size:1.5rem;font-weight:900;color:${d.rv.color}">${fmt(d.sc)}</div>
+        <span class="srisk ${d.rv.cls}">${d.rv.lbl}</span>
+        <button class="btn btn-sm" style="background:${d.rv.color};color:#fff;border:none" onclick="iniciarSeguimiento('${d.cl.id}')">📅 Seguimiento</button>
+      </div>`).join('')
+    }
+  </div>`;
+}
+
+
+// ═══════════════════════════════════════════════
+// UTILIDADES: EXCEL + PDF
+// ═══════════════════════════════════════════════
+function toast(msg,type,ms){
+  if(!type)type='ok';if(!ms)ms=3200;
+  document.querySelectorAll('.status-toast').forEach(function(t){t.remove();});
+  var d=document.createElement('div');d.className='status-toast '+(type==='ok'?'':type);
+  d.innerHTML=(type==='ok'?'✅':'⚠️')+' '+msg;
+  document.body.appendChild(d);setTimeout(function(){d.remove();},ms);
+}
+
+// ── EXCEL TEMPLATE GENERATION ──────────────────────────────────────────────
+function descargarPlantillaExcel(){
+  if(typeof XLSX==='undefined'){alert('Librería Excel no disponible. Verifique su conexión.');return;}
+  var wb=XLSX.utils.book_new();
+  wb.Props={Title:'Due Diligence CR',Subject:'Evaluación de Riesgo',Author:'ZYC Asesores'};
+
+  function bThin(rgb){return {style:'thin',color:{rgb:rgb||'DDE3EB'}};}
+  function bMed(rgb){return {style:'medium',color:{rgb:rgb||'1B3A5C'}};}
+  function fill(rgb){return {patternType:'solid',fgColor:{rgb:rgb}};}
+  function al(h,v,wrap){return {horizontal:h||'left',vertical:v||'top',wrapText:!!wrap};}
+
+  var st={
+    mainTitle:{font:{bold:true,sz:15,color:{rgb:'1B3A5C'}},fill:fill('EEF2FB'),alignment:al('left','center',false)},
+    subTitle:{font:{sz:9,italic:true,color:{rgb:'64748B'}},alignment:al('left','center',false)},
+    instrH:{font:{bold:true,sz:10,color:{rgb:'1B3A5C'}},fill:fill('EEF2FB'),alignment:al('left','center',false),border:{bottom:bMed('C9A84C')}},
+    instrBody:{font:{sz:9},fill:fill('FFFFFF'),alignment:al('left','top',true)},
+    leySi:{font:{bold:true,sz:10,color:{rgb:'166534'}},fill:fill('DCFCE7'),alignment:al('center','center',false)},
+    leyPar:{font:{bold:true,sz:10,color:{rgb:'854D0E'}},fill:fill('FEF9C3'),alignment:al('center','center',false)},
+    leyNo:{font:{bold:true,sz:10,color:{rgb:'991B1B'}},fill:fill('FEE2E2'),alignment:al('center','center',false)},
+    leyNA:{font:{bold:true,sz:10,color:{rgb:'475569'}},fill:fill('F1F5F9'),alignment:al('center','center',false)},
+    rOk:{font:{sz:9,color:{rgb:'166534'}},fill:fill('DCFCE7'),alignment:al('left','center',false)},
+    rMod:{font:{sz:9,color:{rgb:'854D0E'}},fill:fill('FEF9C3'),alignment:al('left','center',false)},
+    rSig:{font:{sz:9,color:{rgb:'9A3412'}},fill:fill('FFEDD5'),alignment:al('left','center',false)},
+    rErr:{font:{sz:9,color:{rgb:'991B1B'}},fill:fill('FEE2E2'),alignment:al('left','center',false)},
+    warnBox:{font:{sz:9,color:{rgb:'92400E'}},fill:fill('FEF3C7'),alignment:al('left','top',true)},
+    empHdr:{font:{bold:true,sz:11,color:{rgb:'FFFFFF'}},fill:fill('1B3A5C'),alignment:al('left','center',false)},
+    empLabel:{font:{bold:true,sz:10,color:{rgb:'1B3A5C'}},fill:fill('EEF2FB'),alignment:al('left','center',false),border:{bottom:bThin(),right:bThin()}},
+    empVal:{font:{sz:10},fill:fill('FFFDE7'),alignment:al('left','center',false),border:{bottom:bThin('FDE68A'),left:bThin('FDE68A'),right:bThin('FDE68A')}},
+    empObl:{font:{sz:8,italic:true,color:{rgb:'DC2626'}},fill:fill('FFF1F2'),alignment:al('center','center',false)},
+    colHdrN:{font:{bold:true,sz:9,color:{rgb:'FFFFFF'}},fill:fill('122740'),alignment:al('center','center',false),border:{bottom:bMed('C9A84C'),right:bThin('1B3A5C')}},
+    colHdrQ:{font:{bold:true,sz:9,color:{rgb:'FFFFFF'}},fill:fill('1B3A5C'),alignment:al('center','center',false),border:{bottom:bMed('C9A84C'),right:bThin('254D7A')}},
+    colHdrR:{font:{bold:true,sz:9,color:{rgb:'1B3A5C'}},fill:fill('C9A84C'),alignment:al('center','center',false),border:{bottom:bMed('1B3A5C'),left:bMed('D97706'),right:bMed('D97706')}},
+    colHdrRef:{font:{bold:true,sz:9,color:{rgb:'FFFFFF'}},fill:fill('254D7A'),alignment:al('center','center',false),border:{bottom:bMed('C9A84C'),right:bThin('1B3A5C')}},
+    colHdrO:{font:{bold:true,sz:9,color:{rgb:'0369A1'}},fill:fill('E0F2FE'),alignment:al('center','center',false),border:{bottom:bMed('0284C7')}},
+    qOdd:{font:{sz:9},fill:fill('FFFFFF'),alignment:al('left','top',true),border:{bottom:bThin(),right:bThin()}},
+    qEven:{font:{sz:9},fill:fill('F8FAFC'),alignment:al('left','top',true),border:{bottom:bThin(),right:bThin()}},
+    qRef:{font:{sz:8,italic:true,color:{rgb:'64748B'}},fill:fill('F0F4F8'),alignment:al('left','top',true),border:{bottom:bThin(),right:bThin()}},
+    qNum:{font:{bold:true,sz:9,color:{rgb:'94A3B8'}},fill:fill('F8FAFC'),alignment:al('center','center',false),border:{bottom:bThin(),right:bThin()}},
+    qResp:{font:{bold:true,sz:10},fill:fill('FFF9C3'),alignment:al('center','center',false),border:{bottom:bThin('FDE68A'),left:bMed('D97706'),right:bMed('D97706')}},
+    qObs:{font:{sz:9,italic:true,color:{rgb:'475569'}},fill:fill('F0F9FF'),alignment:al('left','top',true),border:{bottom:bThin('BAE6FD'),left:bThin('BAE6FD'),right:bThin('BAE6FD')}},
+  };
+
+  function C(v,s,t){var o={v:v===null||v===undefined?'':v,s:s};if(t)o.t=t;else if(typeof v==='number')o.t='n';else o.t='s';return o;}
+  function E(s){return C('',s);}
+
+  var curRow=0;
+  function addRow(ws,data,merge,rowH){
+    var range=XLSX.utils.decode_range(ws['!ref']||'A1:A1');
+    var rowIdx=range.e.r+1;
+    if(!ws['!ref'])rowIdx=0;
+    data.forEach(function(d,ci){
+      var addr=XLSX.utils.encode_cell({r:rowIdx,c:ci});
+      var cell=d&&d.v!==undefined?{v:d.v,t:d.t||'s',s:d.s}:{v:'',t:'s',s:d&&d.s?d.s:{}};
+      ws[addr]=cell;
+    });
+    // Update ref
+    var newRange={s:{r:0,c:0},e:{r:rowIdx,c:Math.max(data.length-1,0)}};
+    if(ws['!ref']){var old=XLSX.utils.decode_range(ws['!ref']);newRange.s=old.s;newRange.e={r:rowIdx,c:Math.max(old.e.c,data.length-1)};}
+    ws['!ref']=XLSX.utils.encode_range(newRange);
+    if(merge){if(!ws['!merges'])ws['!merges']=[];merge.forEach(function(m){ws['!merges'].push({s:{r:rowIdx,c:m[0]},e:{r:rowIdx,c:m[1]}});});}
+    if(rowH){if(!ws['!rows'])ws['!rows']=[];ws['!rows'][rowIdx]={hpt:rowH};}
+    return rowIdx;
+  }
+
+  // ── INSTRUCCIONES ──
+  var wsI={};wsI['!ref']='A1:B1';wsI['!cols']=[{wch:22},{wch:66}];
+  addRow(wsI,[C('⚖️  DUE DILIGENCE EMPRESARIAL — COSTA RICA',st.mainTitle),E(st.mainTitle)],[[0,1]],26);
+  addRow(wsI,[C('Plantilla de Evaluación de Riesgo · ZYC Asesores',st.subTitle),E(st.subTitle)],[[0,1]],14);
+  addRow(wsI,[E({fill:fill('FFFFFF')}),E({fill:fill('FFFFFF')})],null,8);
+  addRow(wsI,[C('📋  INSTRUCCIONES DE USO',st.instrH),E(st.instrH)],[[0,1]],20);
+  addRow(wsI,[C('1.',st.instrBody),C('Complete la hoja EMPRESA con los datos de identificación de la empresa a evaluar.',st.instrBody)],null,14);
+  addRow(wsI,[C('2.',st.instrBody),C('Para cada área (5 hojas) revise cada pregunta y registre su respuesta en la columna D "Respuesta" usando exactamente uno de los valores válidos indicados abajo.',{font:{sz:9},fill:fill('FFFFFF'),alignment:al('left','top',true)})],null,28);
+  addRow(wsI,[C('3.',st.instrBody),C('En la columna E "Observaciones" registre hallazgos, evidencias o comentarios (texto libre).',{font:{sz:9},fill:fill('FFFFFF'),alignment:al('left','top',true)})],null,20);
+  addRow(wsI,[C('4.',st.instrBody),C('Guarde y suba el archivo en la aplicación web con el botón "📤 Importar desde Excel".',{font:{sz:9},fill:fill('FFFFFF'),alignment:al('left','top',true)})],null,20);
+  addRow(wsI,[E({fill:fill('FFFFFF')}),E({fill:fill('FFFFFF')})],null,8);
+  addRow(wsI,[C('✅  VALORES VÁLIDOS PARA LA COLUMNA "RESPUESTA":',st.instrH),E(st.instrH)],[[0,1]],20);
+  addRow(wsI,[C('Sí',st.leySi),C('Cumplimiento total o satisfactorio del aspecto evaluado.',st.rOk)],null,18);
+  addRow(wsI,[C('Parcialmente',st.leyPar),C('Cumplimiento parcial: existe algo implementado pero con deficiencias.',st.rMod)],null,18);
+  addRow(wsI,[C('No',st.leyNo),C('Incumplimiento total: no existe o no se aplica el requisito.',st.rErr)],null,18);
+  addRow(wsI,[C('N/A',st.leyNA),C('No aplica a esta empresa (ej: inventarios en empresa de servicios pura).',{font:{sz:9,color:{rgb:'475569'}},fill:fill('F1F5F9'),alignment:al('left','center',false)})],null,18);
+  addRow(wsI,[E({fill:fill('FFFFFF')}),E({fill:fill('FFFFFF')})],null,8);
+  addRow(wsI,[C('📊  ESCALAS DE RIESGO:',st.instrH),E(st.instrH)],[[0,1]],20);
+  addRow(wsI,[C('≥ 80%',st.leySi),C('Bajo / Satisfactorio',st.rOk)],null,16);
+  addRow(wsI,[C('60% – 79%',st.leyPar),C('Moderado',st.rMod)],null,16);
+  addRow(wsI,[C('40% – 59%',{font:{bold:true,sz:10,color:{rgb:'9A3412'}},fill:fill('FFEDD5'),alignment:al('center','center',false)}),C('Significativo',st.rSig)],null,16);
+  addRow(wsI,[C('< 40%',st.leyNo),C('Alto / Crítico',st.rErr)],null,16);
+  addRow(wsI,[E({fill:fill('FFFFFF')}),E({fill:fill('FFFFFF')})],null,8);
+  addRow(wsI,[C('⚠️  NOTAS',st.warnBox),E(st.warnBox)],[[0,1]],18);
+  addRow(wsI,[C('•',st.warnBox),C('No modifique la estructura ni el orden de las preguntas. La importación es sensible al orden.',{font:{sz:9,color:{rgb:'92400E'}},fill:fill('FEF3C7'),alignment:al('left','top',true)})],null,22);
+  addRow(wsI,[C('•',st.warnBox),C('No cambie los nombres de las hojas: EMPRESA, FINANCIERO, FISCAL, LEGAL, LABORAL, GOBERNANZA, INTERNACIONAL.',{font:{sz:9,color:{rgb:'92400E'}},fill:fill('FEF3C7'),alignment:al('left','top',true)})],null,22);
+  XLSX.utils.book_append_sheet(wb,wsI,'INSTRUCCIONES');
+
+  // ── EMPRESA ──
+  var wsE={};wsE['!ref']='A1:C1';wsE['!cols']=[{wch:32},{wch:6},{wch:56}];
+  addRow(wsE,[C('🏢  IDENTIFICACIÓN DE LA EMPRESA A EVALUAR',st.empHdr),E(st.empHdr),E(st.empHdr)],[[0,2]],24);
+  addRow(wsE,[C('Complete todos los campos obligatorios (*)',{font:{sz:9,italic:true,color:{rgb:'94A3B8'}},fill:fill('FFFFFF')}),E({fill:fill('FFFFFF')}),E({fill:fill('FFFFFF')})],[[0,2]],13);
+  addRow(wsE,[E({fill:fill('F8FAFC')}),E({fill:fill('F8FAFC')}),E({fill:fill('F8FAFC')})],null,6);
+  [['Razón Social','*'],['Cédula Jurídica','*'],['Actividad Económica','*'],['Sector (Comercio / Manufactura / Servicios / etc.)',''],['Fecha de Evaluación (AAAA-MM-DD)','*'],['Evaluador / Responsable','*']].forEach(function(f){
+    addRow(wsE,[C(f[0],st.empLabel),C(f[1],st.empObl),E(st.empVal)],null,22);
+  });
+  addRow(wsE,[E({fill:fill('F8FAFC')}),E({fill:fill('F8FAFC')}),E({fill:fill('F8FAFC')})],null,6);
+  addRow(wsE,[C('Sectores válidos:',{font:{bold:true,sz:9,color:{rgb:'64748B'}},fill:fill('FFFFFF')}),E({fill:fill('FFFFFF')}),C('Comercio | Manufactura/Industria | Servicios | Construcción | Agro / Agroindustria | Tecnología | Turismo | Salud | Educación | Otro',{font:{sz:9,color:{rgb:'64748B'}},alignment:al('left','top',true)})],null,24);
+  XLSX.utils.book_append_sheet(wb,wsE,'EMPRESA');
+
+  // ── ONE SHEET PER AREA ──
+  var SHEET_NAMES={financiero:'FINANCIERO',fiscal:'FISCAL',legal:'LEGAL',laboral:'LABORAL',gobernanza:'GOBERNANZA',internacional:'INTERNACIONAL'};
+  AREAS.forEach(function(area){
+    var rgb=area.color.replace('#','');
+    var areaHdrSt={font:{bold:true,sz:11,color:{rgb:'FFFFFF'}},fill:fill(rgb),alignment:al('left','center',false)};
+    var areaDescSt={font:{sz:9,italic:true,color:{rgb:'FFFFFF'}},fill:fill('254D7A'),alignment:al('left','center',true)};
+    var ws={};ws['!ref']='A1:E1';
+    ws['!cols']=[{wch:5},{wch:64},{wch:35},{wch:18},{wch:48}];
+    ws['!freeze']={xSplit:0,ySplit:3};
+    addRow(ws,[C(area.ico+'  '+area.nombre.toUpperCase()+'  ·  Ponderación: '+(area.peso*100).toFixed(0)+'%  ·  '+area.preguntas.length+' preguntas',areaHdrSt),E(areaHdrSt),E(areaHdrSt),E(areaHdrSt),E(areaHdrSt)],[[0,4]],26);
+    addRow(ws,[C(area.desc,areaDescSt),E(areaDescSt),E(areaDescSt),E(areaDescSt),E(areaDescSt)],[[0,4]],16);
+    addRow(ws,[C('N°',st.colHdrN),C('Pregunta / Aspecto a Evaluar',st.colHdrQ),C('Referencia Normativa',st.colHdrRef),C('Respuesta\n(Sí/Parcialmente/No/N/A)',st.colHdrR),C('Observaciones / Hallazgos',st.colHdrO)],null,36);
+    area.preguntas.forEach(function(p,i){
+      var even=i%2===1;
+      var qSt=even?st.qEven:st.qOdd;
+      addRow(ws,[C(i+1,st.qNum,'n'),C(p.t,qSt),C(p.ref||'',st.qRef),E(st.qResp),E(st.qObs)],null,50);
+    });
+    if(!ws['!rows'])ws['!rows']=[];
+    ws['!rows'][0]={hpt:26};ws['!rows'][1]={hpt:14};ws['!rows'][2]={hpt:36};
+    XLSX.utils.book_append_sheet(wb,ws,SHEET_NAMES[area.id]||area.id.toUpperCase());
+  });
+
+  var fecha=new Date().toISOString().split('T')[0];
+  XLSX.writeFile(wb,'DueDiligence_CR_'+fecha+'.xlsx');
+  toast('Plantilla Excel descargada correctamente');
+}
+
+// ── EXCEL IMPORT ──────────────────────────────────────────────────────────
+function importarDesdeExcel(input){
+  if(typeof XLSX==='undefined'){alert('Librería Excel no disponible.');return;}
+  var file=input.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var wb=XLSX.read(e.target.result,{type:'binary'});
+      var imported=0,warnings=[];
+      // Parse EMPRESA sheet
+      var wsE=wb.Sheets['EMPRESA'];
+      if(wsE){
+        var rows=XLSX.utils.sheet_to_json(wsE,{header:1,defval:''});
+        var mapE={0:'nombre',1:'cedula',2:'actividad',3:'sector',4:'fecha',5:'evaluador'};
+        rows.slice(3,9).forEach(function(r,i){var v=String(r[2]||'').trim();if(v&&mapE[i])S.empresa[mapE[i]]=v;});
+      }
+      // Parse area sheets
+      var SHEET_MAP={FINANCIERO:'financiero',FISCAL:'fiscal',LEGAL:'legal',LABORAL:'laboral',GOBERNANZA:'gobernanza',INTERNACIONAL:'internacional'};
+      Object.entries(SHEET_MAP).forEach(function(entry){
+        var shName=entry[0],areaId=entry[1];
+        var ws=wb.Sheets[shName];if(!ws)return;
+        var rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
+        var area=AREAS.find(function(a){return a.id===areaId;});if(!area)return;
+        rows.slice(3).forEach(function(row,i){
+          if(i>=area.preguntas.length)return;
+          var key=kk(areaId,i);
+          var raw=String(row[3]||'').trim().toLowerCase();
+          // Remove accents
+          raw=raw.normalize('NFD').replace(/[̀-ͯ]/g,'');
+          if(raw==='si'||raw==='yes'||raw==='1')S.resp[key]='si';
+          else if(raw.startsWith('parc')||raw==='partial')S.resp[key]='parcial';
+          else if(raw==='no'||raw==='0')S.resp[key]='no';
+          else if(raw==='n/a'||raw==='na'||raw==='n.a.'||raw==='no aplica')S.resp[key]='na';
+          else if(raw!=='')warnings.push(shName+' P'+(i+1)+': "'+row[3]+'" no reconocido');
+          var obs=String(row[4]||'').trim();if(obs)S.obs[key]=obs;
+          imported++;
+        });
+      });
+      render();
+      var wMsg=warnings.length>0?' — '+warnings.length+' resp. no reconocidas (ver consola)':'';
+      toast('Plantilla importada: '+imported+' respuestas cargadas'+wMsg,'ok');
+      if(warnings.length)console.warn('Importación Excel:',warnings);
+    }catch(err){alert('Error al importar Excel: '+err.message);}
+  };
+  reader.readAsBinaryString(file);input.value='';
+}
+
+// ── PDF CERTIFICACIÓN LITERAL — versión corregida ─────────────────────────
+function parsearCertificacion(input){
+  var file=input.files[0];if(!file)return;
+
+  if(typeof pdfjsLib==='undefined'){
+    toast('La librería PDF no cargó. Verifique su conexión a internet.','err',5000);
+    return;
+  }
+
+  // Usar URL del worker desde jsdelivr (más confiable para archivos locales)
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.worker.min.js';
+
+  toast('Leyendo certificación...','warn',12000);
+
+  var reader=new FileReader();
+  reader.onerror=function(){toast('Error al leer el archivo PDF.','err');};
+  reader.onload=function(e){
+    try{
+      // Convertir ArrayBuffer → Uint8Array (requerido por PDF.js)
+      var uint8=new Uint8Array(e.target.result);
+
+      pdfjsLib.getDocument({
+        data: uint8,
+        disableRange: true,
+        disableStream: true,
+        disableAutoFetch: true,
+        verbosity: 0
+      }).promise.then(function(pdf){
+        var pages=[];
+        for(var p=1;p<=Math.min(pdf.numPages,10);p++)pages.push(p);
+        return pages.reduce(function(acc,p){
+          return acc.then(function(txt){
+            return pdf.getPage(p).then(function(pg){
+              return pg.getTextContent({normalizeWhitespace:true}).then(function(tc){
+                // Reconstruir texto con saltos de línea según posición Y
+                var lastY=null,line='',out=txt;
+                tc.items.forEach(function(item){
+                  if(!item.str)return;
+                  if(lastY!==null&&Math.abs(item.transform[5]-lastY)>3){
+                    out+=line.trim()+'\n';line='';
+                  }
+                  line+=(item.str)+' ';
+                  lastY=item.transform[5];
+                });
+                if(line.trim())out+=line.trim()+'\n';
+                return out;
+              });
+            });
+          });
+        },Promise.resolve(''));
+      }).then(function(txt){
+        document.querySelectorAll('.status-toast').forEach(function(t){t.remove();});
+        var datos=parseCertificacionText(txt);
+        mostrarModalCertificacion(datos,txt.substring(0,2500));
+      }).catch(function(err){
+        document.querySelectorAll('.status-toast').forEach(function(t){t.remove();});
+        // Intentar extracción manual como fallback
+        toast('PDF.js falló ('+err.message+'). Intentando método alternativo...','warn',4000);
+        setTimeout(function(){
+          var datos=parseCertificacionRaw(new Uint8Array(e.target.result));
+          mostrarModalCertificacion(datos,'[Extracción alternativa — '+
+            (Object.values(datos).filter(function(v){return v;}).length)+' campos encontrados]');
+        },500);
+      });
+    }catch(err){
+      document.querySelectorAll('.status-toast').forEach(function(t){t.remove();});
+      toast('Error inesperado: '+err.message,'err');
+    }
+  };
+  reader.readAsArrayBuffer(file);
+  input.value='';
+}
+
+// Extractor de texto PDF sin worker (fallback para archivos locales)
+function parseCertificacionRaw(uint8){
+  // Decodificar bytes a string para buscar streams de texto
+  var raw='';
+  for(var i=0;i<Math.min(uint8.length,400000);i++){
+    var c=uint8[i];
+    if(c>31&&c<127)raw+=String.fromCharCode(c);
+    else if(c===10||c===13)raw+='\n';
+    else raw+=' ';
+  }
+  return parseCertificacionText(raw);
+}
+
+// ── Función de parsing de texto mejorada ─────────────────────────────────
+function parseCertificacionText(txt){
+  // Normalizar: colapsar espacios excesivos, preservar saltos de línea
+  var t=txt
+    .replace(/\r\n/g,'\n')
+    .replace(/\r/g,'\n')
+    .replace(/[ \t]{3,}/g,'  ')   // max 2 espacios consecutivos
+    .replace(/\n[ \t]+/g,'\n');   // limpiar sangría
+
+  var res={};
+
+  function m(rxArr){
+    for(var i=0;i<rxArr.length;i++){
+      var x=t.match(rxArr[i]);
+      if(x&&x[1]){
+        var val=x[1].trim().replace(/\s+/g,' ');
+        if(val.length>2)return val;
+      }
+    }
+    return '';
+  }
+
+  // ─ Denominación / Nombre ─────────────────────────────────────────────
+  res.nombre=m([
+    /DENOMINACI[OÓ]N\s+SOCIAL\s*[:\-][\s]+([^\n]{4,100})/i,
+    /NOMBRE\s+(?:O\s+)?DENOMINACI[OÓ]N(?:\s+SOCIAL)?\s*[:\-][\s]+([^\n]{4,100})/i,
+    /NOMBRE\s+DE\s+LA\s+SOCIEDAD\s*[:\-][\s]+([^\n]{4,100})/i,
+    /^([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s,\.&()\-]{6,80}?\s+(?:S\.?A\.?|S\.?R\.?L\.?|LTDA\.?|S\.?A\.?S\.?|E\.?I\.?R\.?L\.?))\s*$/im
+  ]);
+
+  // ─ Cédula Jurídica ───────────────────────────────────────────────────
+  res.cedula=m([
+    /C[EÉ]DULA\s+JUR[IÍ]DICA\s*[:\-][\s]*([\d][\d\s\-]{4,15})/i,
+    /N[UÚ]MERO\s+(?:DE\s+)?C[EÉ]DULA\s*[:\-][\s]*([\d][\d\s\-]{4,15})/i,
+    /EXPEDIENTE\s*[:\-][\s]*([\d][\d\s\-]{4,15})/i,
+    /([\d]{1,2}[\s\-][\d]{3}[\s\-][\d]{6})/
+  ]);
+  if(res.cedula)res.cedula=res.cedula.replace(/[\s]/g,'');
+
+  // ─ Objeto / Actividad Social ─────────────────────────────────────────
+  res.actividad=m([
+    /OBJETO\s+SOCIAL\s*[:\-][\s]+([^\n]{10,350})/i,
+    /GIRO\s+(?:COMERCIAL|PRINCIPAL|DEL\s+NEGOCIO)\s*[:\-][\s]+([^\n]{10,250})/i,
+    /ACTIVIDAD\s+(?:ECON[OÓ]MICA|PRINCIPAL)\s*[:\-][\s]+([^\n]{10,250})/i,
+    /OBJETO\s*[:\-][\s]+([^\n]{10,250})/i
+  ]);
+  if(res.actividad&&res.actividad.length>220)res.actividad=res.actividad.substring(0,217)+'...';
+
+  // ─ Domicilio ─────────────────────────────────────────────────────────
+  res.domicilio=m([
+    /DOMICILIO\s+(?:SOCIAL\s+)?[:\-][\s]+([^\n]{5,180})/i,
+    /SEDE\s+SOCIAL\s*[:\-][\s]+([^\n]{5,150})/i
+  ]);
+
+  // ─ Representante Legal ───────────────────────────────────────────────
+  res.representante=m([
+    /PRESIDENTE\s*[:\-][\s]+([A-ZÁÉÍÓÚÑ][^\n]{4,80})/i,
+    /REPRESENTANTE\s+LEGAL\s*[:\-][\s]+([A-ZÁÉÍÓÚÑ][^\n]{4,80})/i,
+    /APODERADO\s+(?:GENERAL(?:[IÍ]SIMO)?\s*)?[:\-][\s]+([A-ZÁÉÍÓÚÑ][^\n]{4,80})/i,
+    /GERENTE\s+(?:GENERAL\s+)?[:\-][\s]+([A-ZÁÉÍÓÚÑ][^\n]{4,80})/i
+  ]);
+  // Limpiar nombres: quitar texto después de coma o punto y coma
+  if(res.representante)res.representante=res.representante.split(/[,;]/)[0].trim();
+
+  return res;
+}
+
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+dbLoad();render();
+</script>
+</body>
+</html>
